@@ -1,0 +1,33 @@
+.navbar-brand img {
+    height: 55px;
+}
+.navbar {
+    background-color: #a30f0f;
+}
+.navbar-nav .nav-link {
+    color: #fff;
+    font-weight: bold;
+    margin-right: 20px;
+}
+.navbar-nav .nav-link:hover {
+    color: #ccc;
+}
+.login-btn {
+    background-color: #fff;
+    color: #000;
+    border-radius: 20px;
+    padding: 5px 15px;
+    font-weight: bold;
+}
+.offcanvas-header img {
+    height: 40px;
+}
+.offcanvas-body {
+    background-color: #f8f9fa;
+}
+.offcanvas-body .nav-link { 
+    color: #000;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
