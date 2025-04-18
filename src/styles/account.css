@@ -1,0 +1,136 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"poppins",sans-serif;
+}
+.login-form{
+    background:#fafafa;
+    
+    padding:1.5rem;
+    margin:50px auto;
+    border-radius:10px;
+    box-shadow:0 20px 35px rgba(0,0,1,0.9);
+}
+.form-title{
+    font-size:2rem;
+    font-weight:bold;
+    text-align:center;
+    padding:1.3rem;
+    margin-bottom:0.4rem;
+}
+/*Input*/
+input{
+    color:inherit;
+    width:100%;
+    background-color:transparent;
+    border:none;
+    border-bottom:1px solid #131313;
+    padding-left:1.5rem;
+    font-size:15px;
+}
+.input-group{
+    padding:1% 0;
+    position:relative;
+
+}
+.input-group i{
+    position:absolute;
+    color:black;
+}
+input:focus{
+    background-color: transparent;
+    outline:transparent;
+    border-bottom:2px solid hsl(0, 100%, 17%);
+}
+input::placeholder{
+    color:transparent;
+}
+label{
+    color:#757575;
+    position:relative;
+    left:1.2em;
+    top:-1.3em;
+    cursor:auto;
+    transition:0.3s ease all;
+}
+input:focus~label,input:not(:placeholder-shown)~label{
+    top:-3em;
+    color:hsl(0, 100%, 20%);
+    font-size:15px;
+}
+.recover{
+    text-align:right;
+    font-size:1rem;
+    margin-bottom:1rem;
+
+}
+.or{
+    font-size:1.1rem;
+    margin-top:0.5rem;
+    text-align:center;
+}
+.links{
+    display:flex;
+    justify-content:space-around;
+    padding:0 4rem;
+    margin-top:0.9rem;
+    font-weight:bold;
+}
+ #signUpButton, #signInButton, #infoButton{
+    color:rgb(80, 0, 0);
+    border:none;
+    background-color:transparent;
+    font-size:1rem;
+    font-weight:bold;
+    text-decoration: none;
+}
+#signUpButton:hover, #signInButton:hover ,#infoButton:hover{
+    text-decoration:underline;
+    color:#554c4c;
+} 
+.messageDiv{
+    background-color:rgb(80, 0, 0);
+    color:white;
+    padding:10px 20px;
+    margin:10px;
+    border-radius: 5px;
+    font-size:1rem;
+    opacity:0;
+    animation:fadeOut 7s forwards;
+}
+
+/*all css for dropdown*/
+#userLevel {
+    appearance: none;
+    padding: 10px 15px;
+    font-size: 15px;
+    font-family: 'Arial', sans-serif;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    background-color: white;
+    cursor: pointer;
+    min-width: 200px;
+    transition: all 0.3s ease;
+    border-color: #757575;
+    color: #757575;
+    transition:0.9s;
+  }
+#userLevel option:first-child {
+  color: #999;
+}
+#submitSignIn, #submitSignUp{
+    font-size:1.1rem;
+    padding:8px 0;
+    border-radius:5px;
+    outline:none;
+    border:none;
+    width:100%;
+    background:rgb(80, 0, 0);
+    color:white;
+    cursor:pointer;
+    transition:0.9s;
+}
+#submitSignIn:hover, #submitSignUp:hover{
+    background:#554c4c;
+}
