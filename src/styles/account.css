@@ -78,7 +78,8 @@ input:focus~label,input:not(:placeholder-shown)~label{
     font-weight:bold;
 }
  #signUpButton, #signInButton, #infoButton{
-    color:rgb(80, 0, 0);
+    color: #a30f0f;
+
     border:none;
     background-color:transparent;
     font-size:1rem;
@@ -90,7 +91,7 @@ input:focus~label,input:not(:placeholder-shown)~label{
     color:#554c4c;
 } 
 .messageDiv{
-    background-color:rgb(80, 0, 0);
+    background-color:#a30f0f;
     color:white;
     padding:10px 20px;
     margin:10px;
@@ -126,7 +127,7 @@ input:focus~label,input:not(:placeholder-shown)~label{
     outline:none;
     border:none;
     width:100%;
-    background:rgb(80, 0, 0);
+    background:#a30f0f;
     color:white;
     cursor:pointer;
     transition:0.9s;
