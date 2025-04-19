@@ -7,13 +7,13 @@ function Navbar() {
       <motion.header initial={{ y: -100 }} animate={{ y: 0 }}>
         <nav className="navbar navbar-expand-lg">
           <div className="container-fluid">
-            <Link to="/" style={{ textDecoration: "none"}}>
-            <div className="navbar-brand">
-            <img
-                src="../images/creekside logo.png"
-                alt="../Creekside Highschool Logo"
-              />
-            </div>
+            <Link to="/" style={{ textDecoration: "none" }}>
+              <div className="navbar-brand">
+                <img
+                  src="../images/creekside logo.png"
+                  alt="../Creekside Highschool Logo"
+                />
+              </div>
             </Link>
             <button
               className="navbar-toggler"
@@ -69,7 +69,10 @@ function Navbar() {
                   </Link>
                 </li>
                 <li className="nav-item">
-                  <Link to="/application-review" style={{ textDecoration: "none" }}>
+                  <Link
+                    to="/application-review"
+                    style={{ textDecoration: "none" }}
+                  >
                     <motion.div
                       className="nav-link"
                       role="button"
@@ -122,29 +125,41 @@ function Navbar() {
           <div className="offcanvas-body">
             <ul className="navbar-nav">
               <li className="nav-item">
-                <a className="nav-link" href="#">
-                  JOBS TO APPLY
-                </a>
+              <Link to="/jobs-to-apply" style={{ textDecoration: "none" }}>
+                    <div className="nav-link" role="button">
+                      JOBS TO APPLY
+                    </div>
+                  </Link>
               </li>
               <li className="nav-item">
-                <a className="nav-link" href="#">
-                  JOBS APPLIED
-                </a>
+              <Link to="/jobs-applied" style={{ textDecoration: "none" }}>
+                    <div className="nav-link" role="button">
+                      JOBS APPLIED
+                    </div>
+                  </Link>
               </li>
               <li className="nav-item">
-                <a className="nav-link" href="#">
-                  CREATE JOBS
-                </a>
+              <Link to="/create-jobs" style={{ textDecoration: "none" }}>
+                    <div className="nav-link" role="button">
+                    CREATE JOBS
+                    </div>
+                  </Link>
               </li>
               <li className="nav-item">
-                <a className="nav-link" href="#">
-                  APPLICATION REVIEW
-                </a>
+
+                  <Link to="/application-review" style={{ textDecoration: "none" }}>
+                    <div className="nav-link" role="button">
+                      APPLICATION REVIEW
+                    </div>
+                  </Link>
+    
               </li>
               <li className="nav-item">
-                <a className="nav-link" href="#">
-                  INFO
-                </a>
+                <Link to="/info" style={{ textDecoration: "none" }}>
+                  <div className="nav-link" role="button">
+                    INFO
+                  </div>
+                </Link>
               </li>
               <li className="nav-item">
                 <a className="nav-link" href="#">

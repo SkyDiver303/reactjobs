@@ -5,6 +5,8 @@ import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import React, { useState } from "react";
 
+
+
 function SignUp() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

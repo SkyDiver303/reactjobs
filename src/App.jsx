@@ -4,9 +4,13 @@ import Home from "./pages/Home.jsx";
 import ApplyJobList from "./pages/ApplyJobList.jsx";
 import SignIn from "./pages/SignIn.jsx";
 import SignUp from "./pages/SignUp.jsx"
+import Footnote from "./footnote/Footnote.jsx";
+import CreateJobs from "./pages/CreateJobs.jsx";
 import "./Navbar/Navbar.css";
 import "./styles/home.css";
-import "./styles/account.css"
+import "./styles/account.css";
+
+
 
 function App() {
   return (
@@ -15,10 +19,12 @@ function App() {
         <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/jobs-to-apply" element={<ApplyJobList />} />
+          {/*<Route path="/jobs-to-apply" element={<ApplyJobList />} />*/}
+          <Route path="/create-jobs" element={<CreateJobs />} />
           <Route path="/sign-in" element={<SignIn />} />
           <Route path="/sign-up" element={<SignUp />} />
         </Routes>
+        <Footnote />
       </BrowserRouter>
     </>
   );
