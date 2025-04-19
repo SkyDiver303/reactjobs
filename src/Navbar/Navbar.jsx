@@ -98,7 +98,7 @@ function Navbar() {
                 </li>
               </ul>
               <div className="d-flex align-items-center">
-                <Link to="/account" style={{ textDecoration: "none" }}>
+                <Link to="/sign-in" style={{ textDecoration: "none" }}>
                   <div className="login-btn me-3">ACCOUNT</div>
                 </Link>
               </div>

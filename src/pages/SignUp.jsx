@@ -1,18 +1,57 @@
 import "bootstrap/dist/css/bootstrap.min.css";
+import { Link } from "react-router-dom";
+import { signUp } from "../utils/signUp.js";
+import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
+import React, { useState } from "react";
 
 function SignUp() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [userLevel, setLevel] = useState("untitled");
+  const [message, setMessage] = useState("");
+  const [id, setId] = useState("")
+  const [name, setName] = useState("")
+  const navigate = useNavigate();
+
+  const handelSignUp = async (e) => {
+    e.preventDefault();
+    if (userLevel === "untitled") {
+      setMessage("Please select a grade or role");
+      setTimeout(() => setMessage(""), 3000);
+      return;
+    }
+    const result = await signUp(email, password, userLevel, id, name);
+    setMessage(result.message);
+    setTimeout(() => setMessage(""), 3000);
+
+    if (result.success) {
+      navigate("/sign-in");
+    }
+  };
+
   return (
     <>
-      <div className="container" id="signup">
+      <motion.div
+        initial={{ y: -100 }}
+        animate={{ y: 0 }}
+        className="container"
+        id="signUp"
+      >
         <div className="row justify-content-center">
           <div className="col-md-6 login-form">
-            <h1 className="form-title">Register</h1>
-            <form method="post" action="">
-              <div
-                id="signUpMessage"
-                className="messageDiv"
-                style={{ display: "none" }}
-              />
+            <div
+              id="signInMessage"
+              className="messageDiv"
+              style={{
+                display: message ? "block" : "none",
+                opacity: message ? 1 : 0,
+              }}
+            >
+              {message}
+            </div>
+            <h1 className="form-title">Sign Up</h1>
+            <form onSubmit={handelSignUp}>
               {/*User Id registeration*/}
               <div className="input-group mb-3">
                 <span
@@ -22,15 +61,15 @@ function SignUp() {
                     justifyContent: "center",
                     alignItems: "center",
                   }}
-                >
-                  <i className="fa fa-address-card" style={{ fontSize: 13 }} />
-                </span>
+                ></span>
                 <input
                   type="number"
                   className="form-control"
                   id="userId"
                   placeholder="Id"
                   aria-label="Username"
+                  value={id}
+                  onChange={(e) => setId(e.target.value)}
                   aria-describedby="basic-addon1"
                   required=""
                 />
@@ -44,14 +83,14 @@ function SignUp() {
                     justifyContent: "center",
                     alignItems: "center",
                   }}
-                >
-                  <i className="fa fa-envelope" style={{ fontSize: 13 }} />
-                </span>
+                ></span>
                 <input
-                  type="email"
+                  
                   id="rEmail"
                   className="form-control"
                   placeholder="Email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                   aria-label="Username"
                   aria-describedby="basic-addon1"
                   required=""
@@ -66,14 +105,14 @@ function SignUp() {
                     justifyContent: "center",
                     alignItems: "center",
                   }}
-                >
-                  <i className="fa fa-user" style={{ fontSize: 13 }} />
-                </span>
+                ></span>
                 <input
                   type="text"
                   id="rFullName"
                   className="form-control"
                   placeholder="Full Name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
                   aria-label="Username"
                   aria-describedby="basic-addon1"
                   required=""
@@ -88,14 +127,14 @@ function SignUp() {
                     justifyContent: "center",
                     alignItems: "center",
                   }}
-                >
-                  <i className="fa fa-lock" style={{ fontSize: 13 }} />
-                </span>
+                ></span>
                 <input
                   type="password"
                   id="rPassword"
                   className="form-control"
                   placeholder="Password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
                   aria-label="Username"
                   aria-describedby="basic-addon1"
                   required=""
@@ -110,10 +149,14 @@ function SignUp() {
                     justifyContent: "center",
                     alignItems: "center",
                   }}
+                ></span>
+                <select
+                  className="form-select"
+                  id="userLevel"
+                  required=""
+                  value={userLevel}
+                  onChange={(e) => setLevel(e.target.value)}
                 >
-                  <i className="fas fa-book-open" style={{ fontSize: 13 }} />
-                </span>
-                <select className="form-select" id="userLevel" required="">
                   <option selected="" value="untitled">
                     Grade...
                   </option>
@@ -126,7 +169,7 @@ function SignUp() {
               </div>
               {/*buttons*/}
               <button
-                type="button"
+                type="submit"
                 className="btn btn-outline-danger"
                 id="submitSignUp"
               >
@@ -135,20 +178,46 @@ function SignUp() {
             </form>
             <div className="links">
               <small className="text-muted">
-                Already Have Account? <a id="signInButton">Sign In</a>
+                Already Have An Account?{" "}
+                <a id="signUpButton">
+                  <Link
+                    to="/sign-in"
+                    style={{ color: "inherit", textDecoration: "none" }}
+                  >
+                    Sign In
+                  </Link>
+                </a>
               </small>
             </div>
             <div className="links">
               <small className="text-muted">
                 What Is This Website?{" "}
-                <a id="infoButton" href="../information/webInfo.html">
-                  Info
+                <a id="infoButton">
+                  <Link
+                    to="/info"
+                    style={{ color: "inherit", textDecoration: "none" }}
+                  >
+                    Info
+                  </Link>
                 </a>
               </small>
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
+            body {
+              background-color: #c9d6ff;
+              background: linear-gradient(to right, #e2e2e2, #ff9797);
+            }
+            .messageDiv {
+              transition: opacity 0.5s ease;
+            }
+          `,
+        }}
+      />
     </>
   );
 }
