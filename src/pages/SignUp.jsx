@@ -159,7 +159,7 @@ function SignUp() {
                   value={userLevel}
                   onChange={(e) => setLevel(e.target.value)}
                 >
-                  <option selected="" value="untitled">
+                  <option value="untitled">
                     Grade...
                   </option>
                   <option value="9th">9th Grade</option>
