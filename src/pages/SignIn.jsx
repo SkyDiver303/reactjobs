@@ -2,9 +2,10 @@ import React, { useState } from "react";
 import { signIn } from "../utils/signIn.js";
 import { useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faLock } from "@fortawesome/free-solid-svg-icons";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import { MdEmail } from "react-icons/md";
+import { FaLock } from "react-icons/fa";
 
 function SignIn() {
   const [email, setEmail] = useState("");
@@ -30,7 +31,12 @@ function SignIn() {
 
   return (
     <>
-      <motion.div initial={{ y: -100 }} animate={{ y: 0 }} className="container" id="signIn">
+      <motion.div
+        initial={{ y: -100 }}
+        animate={{ y: 0 }}
+        className="container"
+        id="signIn"
+      >
         <div className="row justify-content-center">
           <div className="col-md-6 login-form">
             <div
@@ -54,7 +60,7 @@ function SignIn() {
                     alignItems: "center",
                   }}
                 >
-                  <FontAwesomeIcon icon={faLock} style={{ fontSize: 13 }} />
+                  <MdEmail />
                 </span>
                 <input
                   type="email"
@@ -76,7 +82,7 @@ function SignIn() {
                     alignItems: "center",
                   }}
                 >
-                  <FontAwesomeIcon icon={faLock} style={{ fontSize: 13 }} />
+                  <FaLock />
                 </span>
                 <input
                   type="password"

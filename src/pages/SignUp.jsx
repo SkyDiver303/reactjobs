@@ -4,16 +4,19 @@ import { signUp } from "../utils/signUp.js";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import React, { useState } from "react";
-
-
+import { MdEmail } from "react-icons/md";
+import { FaAddressCard } from "react-icons/fa";
+import { FaUser } from "react-icons/fa";
+import { FaLock } from "react-icons/fa";
+import { FaBookReader } from "react-icons/fa";
 
 function SignUp() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [userLevel, setLevel] = useState("untitled");
   const [message, setMessage] = useState("");
-  const [id, setId] = useState("")
-  const [name, setName] = useState("")
+  const [id, setId] = useState("");
+  const [name, setName] = useState("");
   const navigate = useNavigate();
 
   const handelSignUp = async (e) => {
@@ -63,7 +66,7 @@ function SignUp() {
                     justifyContent: "center",
                     alignItems: "center",
                   }}
-                ></span>
+                ><FaAddressCard /></span>
                 <input
                   type="number"
                   className="form-control"
@@ -85,9 +88,10 @@ function SignUp() {
                     justifyContent: "center",
                     alignItems: "center",
                   }}
-                ></span>
+                >
+                  <MdEmail />
+                </span>
                 <input
-                  
                   id="rEmail"
                   className="form-control"
                   placeholder="Email"
@@ -107,7 +111,7 @@ function SignUp() {
                     justifyContent: "center",
                     alignItems: "center",
                   }}
-                ></span>
+                ><FaUser /></span>
                 <input
                   type="text"
                   id="rFullName"
@@ -129,7 +133,7 @@ function SignUp() {
                     justifyContent: "center",
                     alignItems: "center",
                   }}
-                ></span>
+                ><FaLock /></span>
                 <input
                   type="password"
                   id="rPassword"
@@ -151,7 +155,7 @@ function SignUp() {
                     justifyContent: "center",
                     alignItems: "center",
                   }}
-                ></span>
+                ><FaBookReader /></span>
                 <select
                   className="form-select"
                   id="userLevel"
@@ -159,9 +163,7 @@ function SignUp() {
                   value={userLevel}
                   onChange={(e) => setLevel(e.target.value)}
                 >
-                  <option value="untitled">
-                    Grade...
-                  </option>
+                  <option value="untitled">Grade...</option>
                   <option value="9th">9th Grade</option>
                   <option value="10th">10th Grade</option>
                   <option value="11th">11th Grade</option>
