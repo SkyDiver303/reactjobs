@@ -1,7 +1,31 @@
 import { motion } from "framer-motion";
+import "bootstrap/dist/css/bootstrap.min.css";
+import React, { useState, useEffect } from "react";
+import { getAuth, onAuthStateChanged } from "../firebase.js";
 import { Link } from "react-router-dom";
 
 function Navbar() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [user, setUser] = useState(null);
+  const auth = getAuth();
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+    });
+    return () => unsubscribe();
+  }, []);
+
+  const handleLogout = async () => {
+    try {
+      await auth.signOut();
+      setIsOpen(false);
+      <Link to="/sign-up"></Link>;
+    } catch (error) {
+      console.error("Error signing out:", error);
+    }
+  };
+
   return (
     <>
       <motion.header initial={{ y: -100 }} animate={{ y: 0 }}>
@@ -100,10 +124,58 @@ function Navbar() {
                   </Link>
                 </li>
               </ul>
-              <div className="d-flex align-items-center">
-                <Link to="/sign-in" style={{ textDecoration: "none" }}>
-                  <div className="login-btn me-3">ACCOUNT</div>
-                </Link>
+              <div className="dropdown">
+                <button
+                  className="btn btn-secondary dropdown-toggle"
+                  type="button"
+                  id="accountDropdown"
+                  onClick={() => setIsOpen(!isOpen)}
+                  aria-expanded={isOpen}
+                >
+                  Account
+                </button>
+                {isOpen && (
+                  <div
+                    className="dropdown-menu show"
+                    aria-labelledby="accountDropdown"
+                  >
+                    {!user ? (
+                      <>
+                        <Link
+                          className="dropdown-item"
+                          to="/sign-up"
+                          onClick={() => setIsOpen(false)}
+                        >
+                          Sign Up
+                        </Link>
+                        <Link
+                          className="dropdown-item"
+                          to="/sign-in"
+                          onClick={() => setIsOpen(false)}
+                        >
+                          Sign In
+                        </Link>
+                      </>
+                    ) : (
+                      <>
+                        <Link
+                          className="dropdown-item"
+                          to="/user-info"
+                          onClick={() => setIsOpen(false)}
+                        >
+                          User Info
+                        </Link>
+                        <div className="dropdown-divider"></div>
+                        <button
+                          className="dropdown-item"
+                          onClick={handleLogout}
+                        >
+                          Logout
+                        </button>
+                      </>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -125,34 +197,35 @@ function Navbar() {
           <div className="offcanvas-body">
             <ul className="navbar-nav">
               <li className="nav-item">
-              <Link to="/jobs-to-apply" style={{ textDecoration: "none" }}>
-                    <div className="nav-link" role="button">
-                      JOBS TO APPLY
-                    </div>
-                  </Link>
+                <Link to="/jobs-to-apply" style={{ textDecoration: "none" }}>
+                  <div className="nav-link" role="button">
+                    JOBS TO APPLY
+                  </div>
+                </Link>
               </li>
               <li className="nav-item">
-              <Link to="/jobs-applied" style={{ textDecoration: "none" }}>
-                    <div className="nav-link" role="button">
-                      JOBS APPLIED
-                    </div>
-                  </Link>
+                <Link to="/jobs-applied" style={{ textDecoration: "none" }}>
+                  <div className="nav-link" role="button">
+                    JOBS APPLIED
+                  </div>
+                </Link>
               </li>
               <li className="nav-item">
-              <Link to="/create-jobs" style={{ textDecoration: "none" }}>
-                    <div className="nav-link" role="button">
+                <Link to="/create-jobs" style={{ textDecoration: "none" }}>
+                  <div className="nav-link" role="button">
                     CREATE JOBS
-                    </div>
-                  </Link>
+                  </div>
+                </Link>
               </li>
               <li className="nav-item">
-
-                  <Link to="/application-review" style={{ textDecoration: "none" }}>
-                    <div className="nav-link" role="button">
-                      APPLICATION REVIEW
-                    </div>
-                  </Link>
-    
+                <Link
+                  to="/application-review"
+                  style={{ textDecoration: "none" }}
+                >
+                  <div className="nav-link" role="button">
+                    APPLICATION REVIEW
+                  </div>
+                </Link>
               </li>
               <li className="nav-item">
                 <Link to="/info" style={{ textDecoration: "none" }}>
@@ -161,12 +234,60 @@ function Navbar() {
                   </div>
                 </Link>
               </li>
-              <li className="nav-item">
-              <Link to="/sign-in" style={{ textDecoration: "none" }}>
-                  <div className="nav-link" role="button">
-                    ACCOUNT
-                  </div>
-                </Link>
+              <li>
+                <div className="dropdown">
+                  <button
+                    className="btn btn-secondary dropdown-toggle"
+                    type="button"
+                    id="accountDropdown"
+                    onClick={() => setIsOpen(!isOpen)}
+                    aria-expanded={isOpen}
+                  >
+                    Account
+                  </button>
+                  {isOpen && (
+                    <div
+                      className="dropdown-menu show"
+                      aria-labelledby="accountDropdown"
+                    >
+                      {!user ? (
+                        <>
+                          <Link
+                            className="dropdown-item"
+                            to="/sign-up"
+                            onClick={() => setIsOpen(false)}
+                          >
+                            Sign Up
+                          </Link>
+                          <Link
+                            className="dropdown-item"
+                            to="/sign-in"
+                            onClick={() => setIsOpen(false)}
+                          >
+                            Sign In
+                          </Link>
+                        </>
+                      ) : (
+                        <>
+                          <Link
+                            className="dropdown-item"
+                            to="/user-info"
+                            onClick={() => setIsOpen(false)}
+                          >
+                            User Info
+                          </Link>
+                          <div className="dropdown-divider"></div>
+                          <button
+                            className="dropdown-item"
+                            onClick={handleLogout}
+                          >
+                            Logout
+                          </button>
+                        </>
+                      )}
+                    </div>
+                  )}
+                </div>
               </li>
             </ul>
           </div>

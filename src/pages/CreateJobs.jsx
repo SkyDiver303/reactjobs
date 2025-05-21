@@ -45,12 +45,13 @@ function CreateJobs() {
     setMessage(result.message);
     setTimeout(() => setMessage(""), 3000);
     if (result.success) {
-      /*navigate("/sign-in");*/
+      navigate("/jobs-to-apply");
     }
   };
 
   return (
     <>
+    <motion.div initial={{ y: -100 }} animate={{ y: 0 }} className="container">
       <div className="container">
         <div
           id="signInMessage"
@@ -254,6 +255,7 @@ function CreateJobs() {
           <br />
         </form>
       </div>
+      </motion.div>
     </>
   );
 }
