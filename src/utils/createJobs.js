@@ -27,14 +27,15 @@ export const createJobs = async (title, description, requirements, level9, level
     // Add job to Firestore 'jobs' collection
     const jobsCollection = collection(db, "posting");
     const jobData = {
-     jobTitle: title,
+      jobTitle: title,
       jobDescription: description,
       jobRequirements: requirements,
       gradeArray: level,
-      jobCategroy: category,
+      jobCategory: category,
       jobLink: link,
-      createdUserUid: user.uid, // Store the creator's user ID
-      createdAt: new Date(), // Store creation timestamp
+      createdUserUid: user.uid,
+      createdAt: new Date(), 
+      jobStatus: "nry"
 
     };
     console.log(jobData);

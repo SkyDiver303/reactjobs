@@ -212,13 +212,13 @@ function CreateJobs() {
                 <option value="" disabled="">
                   Select A Category
                 </option>
-                <option value="service">Service Hours</option>
-                <option value="tutor">Tutoring/Teaching</option>
-                <option value="retail">Retail</option>
-                <option value="tech">Tech</option>
-                <option value="physical">Physical</option>
-                <option value="stem">Stem</option>
-                <option value="other">Other</option>
+                <option value="Service">Service</option>
+                <option value="Tutoring">Tutoring</option>
+                <option value="Retail">Retail</option>
+                <option value="Tech">Tech</option>
+                <option value="Physical">Physical</option>
+                <option value="Stem">Stem</option>
+                <option value="Other">Other</option>
               </select>
             </div>
           </>
