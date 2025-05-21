@@ -9,7 +9,10 @@ function CreateJobs() {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [requirements, setRequirements] = useState("");
-  const [level, setLevel] = useState("untitled");
+  const [level9, setLevel9] = useState(false);
+  const [level10, setLevel10] = useState(false);
+  const [level11, setLevel11] = useState(false);
+  const [level12, setLevel12] = useState(false);
   const [category, setCategory] = useState("untitled");
   const [link, setLink] = useState("");
   const [message, setMessage] = useState("");
@@ -17,8 +20,13 @@ function CreateJobs() {
 
   const handelJobPosting = async (e) => {
     e.preventDefault();
-    console.log("is it me");
-    if (level === "untitled" || category === "untitled") {
+    if (
+      (level9 == false &&
+        level10 == false &&
+        level11 == false &&
+        level12 == false) ||
+      category === "untitled"
+    ) {
       setMessage("Please select a grade or role");
       setTimeout(() => setMessage(""), 3000);
       return;
@@ -27,17 +35,19 @@ function CreateJobs() {
       title,
       description,
       requirements,
-      level,
+      level9,
+      level10,
+      level11,
+      level12,
       category,
       link
     );
     setMessage(result.message);
     setTimeout(() => setMessage(""), 3000);
     if (result.success) {
-      navigate("/sign-in");
+      /*navigate("/sign-in");*/
     }
   };
-
 
   return (
     <>
@@ -59,7 +69,9 @@ function CreateJobs() {
           {/*titles*/}
           <div className="mb-3">
             <h5>
-              <label className="form-label">Title Of Job: (Required)</label>
+              <label className="form-label">
+                Title Of Job: <span style={{ color: "red" }}>*</span>
+              </label>
             </h5>
             <textarea
               className="form-control"
@@ -76,7 +88,9 @@ function CreateJobs() {
           {/*descriptions*/}
           <div className="mb-3">
             <h5>
-              <label className="form-label">Job Description: (Required)</label>
+              <label className="form-label">
+                Job Description: <span style={{ color: "red" }}>*</span>
+              </label>
             </h5>
             <textarea
               className="form-control"
@@ -97,7 +111,7 @@ function CreateJobs() {
                 htmlFor="exampleFormControlTextarea1"
                 className="form-label"
               >
-                Job Requirement: (Required)
+                Job Requirement: <span style={{ color: "red" }}>*</span>
               </label>
             </h5>
             <textarea
@@ -119,24 +133,63 @@ function CreateJobs() {
                   htmlFor="exampleFormControlTextarea1"
                   className="form-label"
                 >
-                  Eligible Grade Levels (Required)
+                  Eligible Grade Levels <span style={{ color: "red" }}>*</span>
                 </label>
               </h5>
-              <select
-                className="form-select"
-                id="gradeLevel"
-                required=""
-                value={level}
-                onChange={(e) => setLevel(e.target.value)}
-              >
-                <option value="" disabled="" >
-                  Select a grade
-                </option>
-                <option value={9}>Grade 9</option>
-                <option value={10}>Grade 10</option>
-                <option value={11}>Grade 11</option>
-                <option value={12}>Grade 12</option>
-              </select>
+              <div className="mb-3">
+                <div style={{ display: "inline-block", marginRight: 15 }}>
+                  <input
+                    className="form-check-input"
+                    type="checkbox"
+                    defaultChecked={false}
+                    id="9th"
+                    value={true}
+                    onChange={(e) => setLevel9(e.target.checked)}
+                  />
+                  <label className="form-check-label" htmlFor="9th">
+                    9th
+                  </label>
+                </div>
+                <div style={{ display: "inline-block", marginRight: 15 }}>
+                  <input
+                    className="form-check-input"
+                    type="checkbox"
+                    defaultChecked={false}
+                    id="10th"
+                    value={true}
+                    onChange={(e) => setLevel10(e.target.checked)}
+                  />
+                  <label className="form-check-label" htmlFor="10th">
+                    10th
+                  </label>
+                </div>
+                <div style={{ display: "inline-block", marginRight: 15 }}>
+                  <input
+                    className="form-check-input"
+                    type="checkbox"
+                    defaultChecked={false}
+                    id="11th"
+                    value={true}
+                    onChange={(e) => setLevel11(e.target.checked)}
+                  />
+                  <label className="form-check-label" htmlFor="11th">
+                    11th
+                  </label>
+                </div>
+                <div style={{ display: "inline-block" }}>
+                  <input
+                    className="form-check-input"
+                    type="checkbox"
+                    defaultChecked={false}
+                    id="12th"
+                    value={true}
+                    onChange={(e) => setLevel12(e.target.checked)}
+                  />
+                  <label className="form-check-label" htmlFor="12th">
+                    12th
+                  </label>
+                </div>
+              </div>
             </div>
             <br />
             <div className="form-group">
@@ -145,7 +198,7 @@ function CreateJobs() {
                   htmlFor="exampleFormControlTextarea1"
                   className="form-label"
                 >
-                  Job Category (Required)
+                  Job Category <span style={{ color: "red" }}>*</span>
                 </label>
               </h5>
               <select
@@ -155,8 +208,8 @@ function CreateJobs() {
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
               >
-                <option value="" disabled="" >
-                  Select a category
+                <option value="" disabled="">
+                  Select A Category
                 </option>
                 <option value="service">Service Hours</option>
                 <option value="tutor">Tutoring/Teaching</option>
@@ -183,7 +236,7 @@ function CreateJobs() {
               className="form-control"
               id="jobLinks"
               maxLength={250}
-              placeholder="www.example.com (optional)"
+              placeholder="www.example.com"
               value={link}
               onChange={(e) => setLink(e.target.value)}
             />

@@ -19,5 +19,5 @@ If you are developing a production application, we recommend using TypeScript wi
 
 
 to relunch the local host type the following in the terminal:
-cd reactHomepage
+cd reactjobs
 npm run dev

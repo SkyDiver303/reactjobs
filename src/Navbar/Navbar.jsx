@@ -162,9 +162,11 @@ function Navbar() {
                 </Link>
               </li>
               <li className="nav-item">
-                <a className="nav-link" href="#">
-                  ACCOUNT
-                </a>
+              <Link to="/sign-in" style={{ textDecoration: "none" }}>
+                  <div className="nav-link" role="button">
+                    ACCOUNT
+                  </div>
+                </Link>
               </li>
             </ul>
           </div>

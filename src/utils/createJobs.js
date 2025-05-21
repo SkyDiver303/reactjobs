@@ -1,6 +1,6 @@
-import { db, auth, collection, addDoc, doc, getDoc } from '../firebase.js';
+import { db, auth, collection, addDoc, } from '../firebase.js';
 
-export const createJobs = async (title, description, requirements, level, category, link) => {
+export const createJobs = async (title, description, requirements, level9, level10, level11, level12, category, link) => {
   try {
     // Check if user is authenticated
     const user = auth.currentUser;
@@ -11,8 +11,13 @@ export const createJobs = async (title, description, requirements, level, catego
       };
     }
 
+    const level = [level9, level10, level11, level12];
+    console.log(level);
+    console.log(level9);
+    console.log(typeof level9);
+
     // Validate input fields
-    if (!title || !description || !requirements || !level || !category) {
+    if (!title || !description || !requirements || !category) {
       return {
         success: false,
         message: "All required fields must be filled",
