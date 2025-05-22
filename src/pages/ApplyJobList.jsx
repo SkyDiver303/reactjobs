@@ -9,7 +9,8 @@ function ApplyJobList() {
   const [filterCategory, setFilterCategory] = useState("All Categories");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedJob, setSelectedJob] = useState(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isJobInfoModalOpen, setIsJobInfoModalOpen] = useState(false); // State for Job Info Modal
+  const [isApplyModalOpen, setIsApplyModalOpen] = useState(false); // State for Apply Modal
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -24,8 +25,9 @@ function ApplyJobList() {
     "Stem",
     "Other",
   ];
-//display job postings
-useEffect(() => {
+
+  // Fetch job postings
+  useEffect(() => {
     const fetchJobs = async () => {
       try {
         setLoading(true);
@@ -46,14 +48,33 @@ useEffect(() => {
     fetchJobs();
   }, []);
 
-  // Fetch detailed job data when "More Info" is clicked
+  // Fetch detailed job data for Job Info Modal
   const handleMoreInfo = async (jobId) => {
     try {
       setLoading(true);
       const jobDoc = await getDoc(doc(db, "posting", jobId));
       if (jobDoc.exists()) {
         setSelectedJob({ id: jobDoc.id, ...jobDoc.data() });
-        setIsModalOpen(true);
+        setIsJobInfoModalOpen(true); // Open Job Info Modal
+      } else {
+        setError("Job not found.");
+      }
+      setLoading(false);
+    } catch (err) {
+      console.error("Error fetching job details:", err);
+      setError("Failed to load job details. Please try again.");
+      setLoading(false);
+    }
+  };
+
+  // Fetch detailed job data for Apply Modal
+  const handleApply = async (jobId) => {
+    try {
+      setLoading(true);
+      const jobDoc = await getDoc(doc(db, "posting", jobId));
+      if (jobDoc.exists()) {
+        setSelectedJob({ id: jobDoc.id, ...jobDoc.data() });
+        setIsApplyModalOpen(true); // Open Apply Modal
       } else {
         setError("Job not found.");
       }
@@ -68,7 +89,8 @@ useEffect(() => {
   // Filter jobs based on category and search query
   const filteredJobs = posts.filter((post) => {
     const matchesCategory =
-      filterCategory === "All Categories" || post.jobCategory === filterCategory;
+      filterCategory === "All Categories" ||
+      post.jobCategory === filterCategory;
     const matchesSearch = post.jobTitle
       .toLowerCase()
       .includes(searchQuery.toLowerCase());
@@ -80,9 +102,15 @@ useEffect(() => {
     setSearchQuery(document.getElementById("searchInput").value);
   };
 
-  // Close modal
-  const handleCloseModal = () => {
-    setIsModalOpen(false);
+  // Close Job Info Modal
+  const handleCloseJobInfoModal = () => {
+    setIsJobInfoModalOpen(false);
+    setSelectedJob(null);
+  };
+
+  // Close Apply Modal
+  const handleCloseApplyModal = () => {
+    setIsApplyModalOpen(false);
     setSelectedJob(null);
   };
 
@@ -138,40 +166,46 @@ useEffect(() => {
 
         {/* Job Listings */}
         <Row>
-          {filteredJobs.length > 0 ? (
-            filteredJobs.map((job, index) => (
-              <Col md={4} key={job.id} className="mb-4">
-                <motion.div
-                  className="border p-3 rounded"
-                  whileHover={{ scale: 1.05 }}
-                  transition={{ type: "spring", stiffness: 300 }}
-                >
-                  <h5>Job #{index + 1}</h5>
-                  <h4>{job.jobTitle}</h4>
-                  <p>Category: {job.jobCategory}</p>
-                  <Button
-                    variant="primary"
-                    onClick={() => handleMoreInfo(job.id)}
-                    aria-label={`View more details for ${job.jobTitle}`}
+          {filteredJobs.length > 0
+            ? filteredJobs.map((job, index) => (
+                <Col md={4} key={job.id} className="mb-4">
+                  <motion.div
+                    className="border p-3 rounded"
+                    whileHover={{ scale: 1.05 }}
+                    transition={{ type: "spring", stiffness: 300 }}
                   >
-                    More Info
-                  </Button>
-                </motion.div>
-              </Col>
-            ))
-          ) : (
-            !loading && (
-              <Col>
-                <p>No jobs found.</p>
-              </Col>
-            )
-          )}
+                    <h5>Job #{index + 1}</h5>
+                    <h4>{job.jobTitle}</h4>
+                    <p>Category: {job.jobCategory}</p>
+                    <Button
+                      variant="primary"
+                      onClick={() => handleMoreInfo(job.id)}
+                      aria-label={`View more details for ${job.jobTitle}`}
+                      className="me-2"
+                    >
+                      More Info
+                    </Button>
+                    <Button
+                      variant="success"
+                      onClick={() => handleApply(job.id)}
+                      aria-label={`Apply for ${job.jobTitle}`}
+                    >
+                      Apply
+                    </Button>
+                  </motion.div>
+                </Col>
+              ))
+            : !loading && (
+                <Col>
+                  <p>No jobs found.</p>
+                </Col>
+              )}
         </Row>
 
-        {/* Modal for Job Details */}
+        {/* Job Info Modal */}
         <Modal
-          show={isModalOpen}
-          onHide={handleCloseModal}
+          show={isJobInfoModalOpen}
+          onHide={handleCloseJobInfoModal}
           centered
           aria-labelledby="job-details-modal"
         >
@@ -185,20 +219,54 @@ useEffect(() => {
               <p>Loading job details...</p>
             ) : selectedJob ? (
               <>
-                <h5>Category: {selectedJob.jobCategory}</h5>
-                <p><strong>Description:</strong> {selectedJob.jobDescription || "No description available."}</p>
-                <p><strong>Location:</strong> {selectedJob.jobLink || "Not specified"}</p>
-                <p><strong>Salary:</strong> {selectedJob.jobTitle || "Not specified"}</p>
+                <p>
+                  <strong>Description:</strong> {selectedJob.jobDescription}
+                </p>
+                <p>
+                  <strong>Requirements:</strong> {selectedJob.jobRequirements}
+                </p>
+                <p>
+                  <strong>Category:</strong> {selectedJob.jobCategory}
+                </p>
+                <p>
+                  <strong>Job Link:</strong>{" "}
+                  {selectedJob.jobLink || "No Job Link"}
+                </p>
               </>
             ) : (
               <p>No details available.</p>
             )}
           </Modal.Body>
-          <Modal.Footer>
-            <Button variant="secondary" onClick={handleCloseModal}>
-              Close
-            </Button>
-          </Modal.Footer>
+        </Modal>
+
+        {/* Apply Modal */}
+        <Modal
+          show={isApplyModalOpen}
+          onHide={handleCloseApplyModal}
+          centered
+          aria-labelledby="apply-job-modal"
+        >
+          <Modal.Header closeButton>
+            <Modal.Title id="apply-job-modal">
+              {selectedJob?.jobTitle || "Apply for Job"}
+            </Modal.Title>
+          </Modal.Header>
+          <Modal.Body>
+            <p>
+              <strong>Any Additional Information Before Applying?</strong>
+            </p>
+            <textarea
+                className="form-control"
+                id="additionalInfo"
+                rows={1}
+                maxLength={50}
+                placeholder="Additional Infomation"
+                required=""
+                defaultValue={""}
+              />
+            <button>Submit</button>
+            {/* Add your form or additional content here */}
+          </Modal.Body>
         </Modal>
       </motion.div>
     </Container>
