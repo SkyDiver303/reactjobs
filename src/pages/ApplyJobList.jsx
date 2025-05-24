@@ -3,16 +3,32 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import { Container, Row, Col, Button, Modal } from "react-bootstrap";
 import { useState, useEffect } from "react";
 import { db, collection, getDocs, doc, getDoc } from "../firebase.js";
+import { createApplications } from "../utils/applyJobList.js";
+import { useNavigate } from "react-router-dom";
 
 function ApplyJobList() {
   const [posts, setPosts] = useState([]);
   const [filterCategory, setFilterCategory] = useState("All Categories");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedJob, setSelectedJob] = useState(null);
-  const [isJobInfoModalOpen, setIsJobInfoModalOpen] = useState(false); // State for Job Info Modal
-  const [isApplyModalOpen, setIsApplyModalOpen] = useState(false); // State for Apply Modal
+  const [isJobInfoModalOpen, setIsJobInfoModalOpen] = useState(false);
+  const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [notes, setNotes] = useState("");
+  const [message, setMessage] = useState("");
+  const navigate = useNavigate();
+
+  let applyUid = selectedJob?.id;
+
+  const handelApplications = async (e) => {
+    e.preventDefault();
+    const result = await createApplications(notes, applyUid);
+    setMessage(result.message);
+    if (result.success) {
+      navigate("/jobs-applied");
+    }
+    setTimeout(() => setMessage(""), 3000);
+  };
 
   // Categories for filtering
   const categories = [
@@ -40,7 +56,7 @@ function ApplyJobList() {
         setLoading(false);
       } catch (err) {
         console.error("Error fetching jobs:", err);
-        setError("Failed to load job postings. Please try again later.");
+        setMessage("Failed to load job postings. Please try again later.");
         setLoading(false);
       }
     };
@@ -57,12 +73,12 @@ function ApplyJobList() {
         setSelectedJob({ id: jobDoc.id, ...jobDoc.data() });
         setIsJobInfoModalOpen(true); // Open Job Info Modal
       } else {
-        setError("Job not found.");
+        setMessage("Job not found.");
       }
       setLoading(false);
     } catch (err) {
       console.error("Error fetching job details:", err);
-      setError("Failed to load job details. Please try again.");
+      setMessage("Failed to load job details. Please try again.");
       setLoading(false);
     }
   };
@@ -76,12 +92,12 @@ function ApplyJobList() {
         setSelectedJob({ id: jobDoc.id, ...jobDoc.data() });
         setIsApplyModalOpen(true); // Open Apply Modal
       } else {
-        setError("Job not found.");
+        setMessage("Job not found.");
       }
       setLoading(false);
     } catch (err) {
       console.error("Error fetching job details:", err);
-      setError("Failed to load job details. Please try again.");
+      setMessage("Failed to load job details. Please try again.");
       setLoading(false);
     }
   };
@@ -116,6 +132,17 @@ function ApplyJobList() {
 
   return (
     <Container className="py-5">
+      <div
+        id="signInMessage"
+        className="messageDiv"
+        style={{
+          display: message ? "block" : "none",
+          opacity: message ? 1 : 0,
+        }}
+      >
+        {message}
+      </div>
+
       <motion.div
         initial={{ opacity: 0, y: 50 }}
         animate={{ opacity: 1, y: 0 }}
@@ -153,13 +180,6 @@ function ApplyJobList() {
             </select>
           </Col>
         </Row>
-
-        {/* Error and Loading States */}
-        {error && (
-          <div className="alert alert-danger" role="alert">
-            {error}
-          </div>
-        )}
         {loading && !posts.length && (
           <div className="text-center">Loading jobs...</div>
         )}
@@ -232,6 +252,9 @@ function ApplyJobList() {
                   <strong>Job Link:</strong>{" "}
                   {selectedJob.jobLink || "No Job Link"}
                 </p>
+                <p>
+                  <strong>Created By:</strong> {selectedJob.createdUserUid}
+                </p>
               </>
             ) : (
               <p>No details available.</p>
@@ -252,19 +275,21 @@ function ApplyJobList() {
             </Modal.Title>
           </Modal.Header>
           <Modal.Body>
-            <p>
-              <strong>Any Additional Information Before Applying?</strong>
-            </p>
-            <textarea
+            <form onSubmit={handelApplications}>
+              <p>
+                <strong>Any Additional Information Before Applying?</strong> (Optional)
+              </p>
+              <textarea
                 className="form-control"
                 id="additionalInfo"
-                rows={1}
-                maxLength={50}
-                placeholder="Additional Infomation"
-                required=""
-                defaultValue={""}
+                rows={3}
+                maxLength={250}
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
               />
-            <button>Submit</button>
+              <button>Submit</button>
+            </form>
+
             {/* Add your form or additional content here */}
           </Modal.Body>
         </Modal>

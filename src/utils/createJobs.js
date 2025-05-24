@@ -28,11 +28,9 @@ export const createJobs = async (title, description, requirements, category, lin
       jobCategory: category,
       jobLink: link,
       createdUserUid: user.uid,
-      createdAt: new Date(), 
-      jobStatus: "nry"
+      jobStatus: "Not Reviewed Yet"
 
     };
-    console.log(jobData);
     await addDoc(jobsCollection, jobData);
 
     return {

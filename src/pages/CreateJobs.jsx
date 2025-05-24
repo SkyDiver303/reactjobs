@@ -29,10 +29,10 @@ function CreateJobs() {
       link
     );
     setMessage(result.message);
-    setTimeout(() => setMessage(""), 3000);
     if (result.success) {
       navigate("/jobs-to-apply");
     }
+    setTimeout(() => setMessage(""), 3000);
   };
 
   return (
