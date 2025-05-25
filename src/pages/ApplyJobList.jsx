@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import "bootstrap/dist/css/bootstrap.min.css";
-import { Container, Row, Col, Button, Modal, ModalBody } from "react-bootstrap";
+import { Container, Row, Col, Button, Modal } from "react-bootstrap";
 import { useState, useEffect } from "react";
 import {
   db,
@@ -43,10 +43,8 @@ function ApplyJobList() {
     // This listener will run once when the component mounts
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       if (user) {
-        console.log("User is logged in:");
         setLoggedIn(false);
       } else {
-        console.log("User not logged in");
         setLoggedIn(true);
       }
     });
@@ -182,7 +180,7 @@ function ApplyJobList() {
             className="mt-3"
             onClick={signInLink}
           >
-            Login
+            Sign In
           </Button>{" "}
           <Button
             variant="primary"

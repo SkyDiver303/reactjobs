@@ -22,7 +22,7 @@ function SignIn() {
 
     if (result.success) {
       if (result.userLevel === "Admin") {
-        navigate("/admin");
+        navigate("/");
       } else {
         navigate("/jobs-to-apply");
       }

@@ -35,10 +35,8 @@ function CreateJobs() {
       // This listener will run once when the component mounts
       const unsubscribe = onAuthStateChanged(auth, (user) => {
         if (user) {
-          console.log("User is logged in:");
           setLoggedIn(false);
         } else {
-          console.log("User not logged in");
           setLoggedIn(true);
         }
       });
@@ -85,7 +83,7 @@ function CreateJobs() {
             className="mt-3"
             onClick={signInLink}
           >
-            Login
+            Sign In
           </Button>{" "}
           <Button
             variant="primary"

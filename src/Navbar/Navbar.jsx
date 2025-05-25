@@ -1,20 +1,50 @@
 import { motion } from "framer-motion";
 import "bootstrap/dist/css/bootstrap.min.css";
 import React, { useState, useEffect } from "react";
-import { getAuth, onAuthStateChanged } from "../firebase.js";
+import { getAuth, onAuthStateChanged, getDoc, db, doc } from "../firebase.js";
 import { Link } from "react-router-dom";
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [user, setUser] = useState(null);
+  const [manager, setManager] = useState("");
   const auth = getAuth();
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      setUser(currentUser);
+      if (currentUser) {
+        // User is logged in
+        localStorage.setItem("loggedInUserId", currentUser.uid);
+        const docRef = doc(db, "users", currentUser.uid);
+
+        getDoc(docRef)
+          .then((docSnap) => {
+            if (docSnap.exists()) {
+              const userData = docSnap.data();
+              console.log("User data:", userData);
+              setManager(userData.userLevel === "Admin");
+            } else {
+              console.log("No user document found");
+              setManager(false);
+            }
+            setUser(currentUser);
+          })
+          .catch((error) => {
+            console.error("Error fetching user document:", error);
+            setManager(false);
+            setUser(currentUser);
+          });
+      } else {
+        // User is logged out
+        localStorage.removeItem("loggedInUserId");
+        setUser(null);
+        setManager(false);
+        console.log("No user logged in");
+      }
     });
+
     return () => unsubscribe();
-  }, []);
+  });
 
   const handleLogout = async () => {
     try {
@@ -110,7 +140,7 @@ function Navbar() {
                   </Link>
                 </li>
                 <li className="nav-item">
-                  <Link to="/info" style={{ textDecoration: "none" }}>
+                  <Link to="/Judge" style={{ textDecoration: "none" }}>
                     <motion.div
                       className="nav-link"
                       role="button"
@@ -119,9 +149,22 @@ function Navbar() {
                       whileHover={{ scale: 1.1 }}
                       whileTap={{ scale: 0.9 }}
                     >
-                      INFO
+                      JUDGE
                     </motion.div>
                   </Link>
+                </li>
+                <li className="nav-item">
+                  {manager ? (
+                    <>
+                      <Link to="/admin" style={{ textDecoration: "none" }}>
+                        <div className="nav-link" role="button">
+                          ADMIN
+                        </div>
+                      </Link>
+                    </>
+                  ) : (
+                    <></>
+                  )}
                 </li>
               </ul>
               <div className="dropdown">
@@ -233,6 +276,19 @@ function Navbar() {
                     INFO
                   </div>
                 </Link>
+              </li>
+              <li className="nav-item">
+                {manager ? (
+                  <>
+                    <Link to="/admin" style={{ textDecoration: "none" }}>
+                      <div className="nav-link" role="button">
+                        ADMIN
+                      </div>
+                    </Link>
+                  </>
+                ) : (
+                  <></>
+                )}
               </li>
               <li>
                 <div className="dropdown">

@@ -23,6 +23,7 @@ function Footnote() {
                     { title: "CREATE JOBS", link: "create-jobs" },
                     { title: "APPLICATION REVIEW", link: "application-review" },
                     { title: "INFO", link: "/info" },
+                    { title: "JUDGE", link: "/judge"},
                     { title: "HOMEPAGE", link: "/" },
                   ].map((job, index) => (
                     <li key={index} className="mb-2">
