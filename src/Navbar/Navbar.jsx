@@ -21,10 +21,8 @@ function Navbar() {
           .then((docSnap) => {
             if (docSnap.exists()) {
               const userData = docSnap.data();
-              console.log("User data:", userData);
               setManager(userData.userLevel === "Admin");
             } else {
-              console.log("No user document found");
               setManager(false);
             }
             setUser(currentUser);
@@ -39,7 +37,6 @@ function Navbar() {
         localStorage.removeItem("loggedInUserId");
         setUser(null);
         setManager(false);
-        console.log("No user logged in");
       }
     });
 

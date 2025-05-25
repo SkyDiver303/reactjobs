@@ -6,8 +6,9 @@ import SignIn from "./pages/SignIn.jsx";
 import SignUp from "./pages/SignUp.jsx"
 import Footnote from "./footnote/Footnote.jsx";
 import CreateJobs from "./pages/CreateJobs.jsx";
-//import Admin from "./pages/Admin.jsx";
-//import Test from "./pages/test.jsx";
+import Admin from "./pages/Admin.jsx";
+import ApplicationReview from "./pages/ApplicationReview.jsx";
+import JobsApplied from "./pages/JobsApplied.jsx";
 import "./Navbar/Navbar.css";
 import "./styles/home.css";
 import "./styles/account.css";
@@ -25,8 +26,9 @@ function App() {
           <Route path="/create-jobs" element={<CreateJobs />} />
           <Route path="/sign-in" element={<SignIn />} />
           <Route path="/sign-up" element={<SignUp />} />
-         {/* <Route path="/admin" element={<Admin />} />
-          //<Route path="/test" element = {<Test />} />*/}
+          <Route path="/admin" element={<Admin />} />
+          <Route path ="/application-review" element={<ApplicationReview />} />
+          <Route path="/jobs-applied" element={<JobsApplied />} />
         </Routes>
         <Footnote />
       </BrowserRouter>
