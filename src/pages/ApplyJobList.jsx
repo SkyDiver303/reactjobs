@@ -1,8 +1,16 @@
 import { motion } from "framer-motion";
 import "bootstrap/dist/css/bootstrap.min.css";
-import { Container, Row, Col, Button, Modal } from "react-bootstrap";
+import { Container, Row, Col, Button, Modal, ModalBody } from "react-bootstrap";
 import { useState, useEffect } from "react";
-import { db, collection, getDocs, doc, getDoc } from "../firebase.js";
+import {
+  db,
+  collection,
+  getDocs,
+  doc,
+  getDoc,
+  getAuth,
+  onAuthStateChanged,
+} from "../firebase.js";
 import { createApplications } from "../utils/applyJobList.js";
 import { useNavigate } from "react-router-dom";
 
@@ -16,9 +24,36 @@ function ApplyJobList() {
   const [loading, setLoading] = useState(true);
   const [notes, setNotes] = useState("");
   const [message, setMessage] = useState("");
+  const [loggedIn, setLoggedIn] = useState("");
   const navigate = useNavigate();
-
   let applyUid = selectedJob?.id;
+
+  const signInLink = () => {
+    navigate("/sign-in");
+  };
+  const signUpLink = () => {
+    navigate("/sign-up");
+  };
+  const homepageLink = () => {
+    navigate("/");
+  };
+  useEffect(() => {
+    const auth = getAuth();
+
+    // This listener will run once when the component mounts
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      if (user) {
+        console.log("User is logged in:");
+        setLoggedIn(false);
+      } else {
+        console.log("User not logged in");
+        setLoggedIn(true);
+      }
+    });
+
+    // Cleanup the listener on component unmount
+    return () => unsubscribe();
+  }, []);
 
   const handelApplications = async (e) => {
     e.preventDefault();
@@ -71,7 +106,7 @@ function ApplyJobList() {
       const jobDoc = await getDoc(doc(db, "posting", jobId));
       if (jobDoc.exists()) {
         setSelectedJob({ id: jobDoc.id, ...jobDoc.data() });
-        setIsJobInfoModalOpen(true); // Open Job Info Modal
+        setIsJobInfoModalOpen(true);
       } else {
         setMessage("Job not found.");
       }
@@ -132,6 +167,40 @@ function ApplyJobList() {
 
   return (
     <Container className="py-5">
+      <Modal show={loggedIn} centered backdrop="static" keyboard={false}>
+        <Modal.Header>
+          <Modal.Title id="restricted-access-modal">
+            Access Restricted
+          </Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          <p><strong>You must be logged in to sign up for any jobs on this website.</strong></p>
+          <p>Please log in to continue.</p>
+          <p>Thank you</p>
+          <Button
+            variant="primary"
+            className="mt-3"
+            onClick={signInLink}
+          >
+            Login
+          </Button>{" "}
+          <Button
+            variant="primary"
+            className="mt-3"
+            onClick={signUpLink}
+          >
+            Sign Up
+          </Button>{" "}
+          <Button
+            variant="primary"
+            className="mt-3"
+            onClick={homepageLink}
+          >
+            Homepage
+          </Button>
+        </Modal.Body>
+      </Modal>
+
       <div
         id="signInMessage"
         className="messageDiv"
@@ -277,7 +346,8 @@ function ApplyJobList() {
           <Modal.Body>
             <form onSubmit={handelApplications}>
               <p>
-                <strong>Any Additional Information Before Applying?</strong> (Optional)
+                <strong>Any Additional Information Before Applying?</strong>
+                (Optional)
               </p>
               <textarea
                 className="form-control"
