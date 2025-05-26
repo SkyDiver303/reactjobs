@@ -10,6 +10,8 @@ import {
   getDoc,
   getAuth,
   onAuthStateChanged,
+  query,
+  where,
 } from "../firebase.js";
 //import js code
 import { useNavigate } from "react-router-dom";
@@ -36,7 +38,6 @@ function Admin() {
   };
   useEffect(() => {
     const auth = getAuth();
-
     // This listener will run once when the component mounts
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       if (user) {
@@ -65,11 +66,17 @@ function Admin() {
     const fetchJobs = async () => {
       try {
         setLoading(true);
-        const snapshot = await getDocs(collection(db, "posting"));
+        const snapshot = await getDocs(
+          query(
+            collection(db, "posting"),
+            where("jobStatus", "==", "Not Reviewed Yet")
+          )
+        );
         const postList = snapshot.docs.map((doc) => ({
           id: doc.id,
           ...doc.data(),
         }));
+
         setPosts(postList);
         setLoading(false);
       } catch (err) {
@@ -160,6 +167,17 @@ function Admin() {
         {message}
       </div>
 
+      <div>
+        <p>
+          <strong>
+            Hello Admin, Please Approve Of The New Job Postings Made.
+          </strong>
+        </p>
+        <Button variant="success" >Save Changes</Button>
+      </div>
+
+      <br></br>
+
       <motion.div
         initial={{ opacity: 0, y: 50 }}
         animate={{ opacity: 1, y: 0 }}
@@ -178,7 +196,7 @@ function Admin() {
             />
           </Col>
           <Col md={3}>
-            <Button variant="primary" onClick={handleSearch}>
+            <Button variant="secondary" onClick={handleSearch}>
               Search
             </Button>
           </Col>
@@ -214,14 +232,27 @@ function Admin() {
                     <h5>Job #{index + 1}</h5>
                     <h4>{job.jobTitle}</h4>
                     <p>Category: {job.jobCategory}</p>
-                    <Button
-                      variant="primary"
-                      onClick={() => handleMoreInfo(job.id)}
-                      aria-label={`View more details for ${job.jobTitle}`}
-                      className="me-2"
-                    >
-                      More Info
-                    </Button>
+                    <div className="d-flex align-items-center">
+                      <Button
+                        variant="primary"
+                        onClick={() => handleMoreInfo(job.id)}
+                        aria-label={`View more details for ${job.jobTitle}`}
+                        className="me-2"
+                      >
+                        More Info
+                      </Button>
+                      <select
+                        className="form-select"
+                        style={{ width: "150px" }}
+                        id ={ `select${index}`}
+                      >
+                        <option selected value="undecided">
+                          Undecided
+                        </option>
+                        <option value="approve">Approve</option>
+                        <option value="approve">Disapprove</option>
+                      </select>
+                    </div>
                   </motion.div>
                 </Col>
               ))

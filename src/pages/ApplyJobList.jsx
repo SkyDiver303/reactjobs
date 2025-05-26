@@ -228,7 +228,7 @@ function ApplyJobList() {
             />
           </Col>
           <Col md={3}>
-            <Button variant="primary" onClick={handleSearch}>
+            <Button variant="secondary" onClick={handleSearch}>
               Search
             </Button>
           </Col>
