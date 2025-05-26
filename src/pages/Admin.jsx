@@ -13,7 +13,7 @@ import {
   query,
   where,
 } from "../firebase.js";
-//import js code
+import { updateStatus } from "../utils/adminJobs.js";
 import { useNavigate } from "react-router-dom";
 
 function Admin() {
@@ -25,6 +25,7 @@ function Admin() {
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
   const [loggedIn, setLoggedIn] = useState("");
+  const [selectValues, setSelectValues] = useState({});
   const navigate = useNavigate();
 
   const signInLink = () => {
@@ -128,6 +129,21 @@ function Admin() {
     setSelectedJob(null);
   };
 
+
+//update job status
+  const handleSubmit = () => {
+    const values = selectValues;
+    console.log('All select values:', values);
+  };
+
+  const handleSelectChange = (id, event) => {
+    setSelectValues((prev) => ({
+      ...prev,
+      [id]: event.target.value,
+     
+    }));
+  };
+
   return (
     <Container className="py-5">
       <Modal show={loggedIn} centered backdrop="static" keyboard={false}>
@@ -173,7 +189,7 @@ function Admin() {
             Hello Admin, Please Approve Of The New Job Postings Made.
           </strong>
         </p>
-        <Button variant="success" >Save Changes</Button>
+        <Button variant="success" onClick={handleSubmit}>Save Changes</Button>
       </div>
 
       <br></br>
@@ -245,12 +261,13 @@ function Admin() {
                         className="form-select"
                         style={{ width: "150px" }}
                         id ={ `select${index}`}
+                        onChange={(e) => handleSelectChange( job.id, e)}
                       >
-                        <option selected value="undecided">
+                        <option value="undecided">
                           Undecided
                         </option>
                         <option value="approve">Approve</option>
-                        <option value="approve">Disapprove</option>
+                        <option value="disapprove">Disapprove</option>
                       </select>
                     </div>
                   </motion.div>
