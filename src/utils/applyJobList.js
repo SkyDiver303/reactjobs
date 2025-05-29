@@ -1,39 +1,56 @@
-import { db, auth, collection, addDoc, } from '../firebase.js';
+import { db, auth, collection, addDoc, doc, getDoc } from "../firebase.js";
 
-export const createApplications =  async (notes, applyUid) => {
-    try{
-    // Check if user is authenticated
+const handleMoreInfo = async (jobId) => {
+  try {
+    const jobDoc = await getDoc(doc(db, "posting", jobId));
+    if (jobDoc.exists()) {
+      const jobData = jobDoc.data();
+      return jobData.jobTitle; 
+    }
+    return null;
+  } catch (err) {
+    console.error("Error fetching job details:", err);
+    return null; 
+  }
+};
+
+export const createApplications = async (notes, applyUid) => {
+  try {
     const user = auth.currentUser;
     if (!user) {
       return {
         success: false,
-        message: "You must be signed in to create a job",
+        message: "You must be signed in to create an application",
       };
     }
 
-    const applicationCollection = collection(db,"application");
+    const title = await handleMoreInfo(applyUid); 
+    if (!title) {
+      return {
+        success: false,
+        message: "Job not found or invalid job ID",
+      };
+    }
+
+    const applicationCollection = collection(db, "application");
     const applicationData = {
-        applicantNotes: notes,
-        applicationUid: applyUid,
-        applicantUid: user.uid,
-        applicationStatus: "Not Reviewed Yet"
+      appJobTitle: title,
+      applicantNotes: notes,
+      applicationUid: applyUid,
+      applicantUid: user.uid,
+      applicationStatus: "Not Reviewed Yet",
     };
+
     await addDoc(applicationCollection, applicationData);
     return {
       success: true,
-      message: "Job created successfully",
+      message: "Application created successfully",
     };
-    }catch (error) {
+  } catch (error) {
     console.error("Error creating application:", error);
     return {
       success: false,
       message: "Failed to create application",
     };
   }
-
-
-
-
-}
-
-
+};

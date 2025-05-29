@@ -203,7 +203,12 @@ function Admin() {
         {message}
       </div>
 
-      <div>
+      <motion.div
+        initial={{ opacity: 0, y: 50 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+      >
+        <div>
         <p style={{ fontSize: "20px" }}>
           <strong>
             Hello Admin, Please Approve Of The New Job Postings Made.
@@ -214,11 +219,6 @@ function Admin() {
 
       <br></br>
 
-      <motion.div
-        initial={{ opacity: 0, y: 50 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-      >
         {/* Search and Filter Controls */}
         <Row className="mb-4">
           <Col md={6}>
@@ -286,8 +286,8 @@ function Admin() {
                         <option defaultValue value="Not Reviewed Yet">
                           Undecided
                         </option>
-                        <option value="approve">Approve</option>
-                        <option value="disapprove">Disapprove</option>
+                        <option value="Approve">Approve</option>
+                        <option value="Disapprove">Disapprove</option>
                       </select>
                     </div>
                   </motion.div>

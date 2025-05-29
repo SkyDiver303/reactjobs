@@ -41,7 +41,6 @@ function ApplyJobList() {
   };
   useEffect(() => {
     const auth = getAuth();
-
     // This listener will run once when the component mounts
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       if (user) {
@@ -54,6 +53,7 @@ function ApplyJobList() {
     return () => unsubscribe();
   }, []);
 
+  //creates jobs applications
   const handelApplications = async (e) => {
     e.preventDefault();
     const result = await createApplications(notes, applyUid);
@@ -77,15 +77,12 @@ function ApplyJobList() {
   ];
 
   // Fetch job postings
-   useEffect(() => {
+  useEffect(() => {
     const fetchJobs = async () => {
       try {
         setLoading(true);
         const snapshot = await getDocs(
-          query(
-            collection(db, "posting"),
-            where("jobStatus", "==", "approve")
-          )
+          query(collection(db, "posting"), where("jobStatus", "==", "Approve"))
         );
         const postList = snapshot.docs.map((doc) => ({
           id: doc.id,
@@ -179,28 +176,20 @@ function ApplyJobList() {
           </Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          <p><strong>You must be logged in to sign up for any jobs on this website.</strong></p>
+          <p>
+            <strong>
+              You must be logged in to sign up for any jobs on this website.
+            </strong>
+          </p>
           <p>Please log in to continue.</p>
           <p>Thank you</p>
-          <Button
-            variant="primary"
-            className="mt-3"
-            onClick={signInLink}
-          >
+          <Button variant="primary" className="mt-3" onClick={signInLink}>
             Sign In
           </Button>{" "}
-          <Button
-            variant="primary"
-            className="mt-3"
-            onClick={signUpLink}
-          >
+          <Button variant="primary" className="mt-3" onClick={signUpLink}>
             Sign Up
           </Button>{" "}
-          <Button
-            variant="primary"
-            className="mt-3"
-            onClick={homepageLink}
-          >
+          <Button variant="primary" className="mt-3" onClick={homepageLink}>
             Homepage
           </Button>
         </Modal.Body>
@@ -216,16 +205,14 @@ function ApplyJobList() {
       >
         {message}
       </div>
-        <p style={{ fontSize: "20px" }}>
-          <strong>
-            Hello, Please Apply For Any Job Postings
-          </strong>
-        </p>
       <motion.div
         initial={{ opacity: 0, y: 50 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
       >
+        <p style={{ fontSize: "20px" }}>
+          <strong>Hello, Please Apply For Any Job Postings</strong>
+        </p>
         {/* Search and Filter Controls */}
         <Row className="mb-4">
           <Col md={6}>
