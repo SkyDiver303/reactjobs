@@ -21,6 +21,7 @@ function JobsApplied() {
   const [filterCategory, setFilterCategory] = useState("All Statuses");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedJob, setSelectedJob] = useState(null);
+  const [selectedApplication, setSelectedApplication] = useState(null);
   const [isJobInfoModalOpen, setIsJobInfoModalOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
@@ -90,12 +91,24 @@ function JobsApplied() {
     fetchApplication();
   }, [userUid]);
   // Fetch detailed job data for Job Info Modal
-  const handleMoreInfo = async (jobId) => {
+  const handleMoreInfo = async (jobId, applicationId) => {
     try {
       setLoading(true);
       const jobDoc = await getDoc(doc(db, "posting", jobId));
       if (jobDoc.exists()) {
         setSelectedJob({ id: jobDoc.id, ...jobDoc.data() });
+        setIsJobInfoModalOpen(true);
+      } else {
+        setMessage("Job not found.");
+      }
+      const applicationDoc = await getDoc(
+        doc(db, "application", applicationId)
+      );
+      if (applicationDoc.exists()) {
+        setSelectedApplication({
+          id: applicationDoc.id,
+          ...applicationDoc.data(),
+        });
         setIsJobInfoModalOpen(true);
       } else {
         setMessage("Job not found.");
@@ -127,6 +140,7 @@ function JobsApplied() {
   const handleCloseJobInfoModal = () => {
     setIsJobInfoModalOpen(false);
     setSelectedJob(null);
+    setSelectedApplication(null);
   };
 
   return (
@@ -140,7 +154,7 @@ function JobsApplied() {
         <Modal.Body>
           <p>
             <strong>
-              You must be logged in to sign up for any jobs on this website.
+              You must be logged in to view the jobs that you have applied for on this website.
             </strong>
           </p>
           <p>Please log in to continue.</p>
@@ -206,7 +220,7 @@ function JobsApplied() {
           </Col>
         </Row>
         {loading && !applications.length && (
-          <div className="text-center">Loading jobs...</div>
+          <div className="text-center">Loading...</div>
         )}
 
         {/* application Listings */}
@@ -224,18 +238,23 @@ function JobsApplied() {
                     <p>Status: {application.applicationStatus}</p>
                     <Button
                       variant="primary"
-                      onClick={() => handleMoreInfo(application.applicationUid)}
+                      onClick={() =>
+                        handleMoreInfo(
+                          application.applicationUid,
+                          application.id
+                        )
+                      }
                       aria-label={`View more details for ${application.applicationUid}`}
                       className="me-2"
                     >
-                      Info On Job
+                      More Info
                     </Button>
                   </motion.div>
                 </Col>
               ))
             : !loading && (
                 <Col>
-                  <p>No jobs found.</p>
+                  <p>No info found.</p>
                 </Col>
               )}
         </Row>
@@ -249,12 +268,12 @@ function JobsApplied() {
         >
           <Modal.Header closeButton>
             <Modal.Title id="job-details-modal">
-              {selectedJob?.appJobTitle || "Job Details"}
+              {selectedApplication?.appJobTitle || "Job Details"}
             </Modal.Title>
           </Modal.Header>
           <Modal.Body>
             {loading ? (
-              <p>Loading job details...</p>
+              <p>Loading...</p>
             ) : selectedJob ? (
               <>
                 <p>
@@ -267,11 +286,16 @@ function JobsApplied() {
                   <strong>Category:</strong> {selectedJob.jobCategory}
                 </p>
                 <p>
-                  <strong>Job Link:</strong>{" "}
+                  <strong>Job Link: </strong>
                   {selectedJob.jobLink || "No Job Link"}
                 </p>
                 <p>
-                  <strong>Created By:</strong> {selectedJob.createdUserUid}
+                  <strong>Applicant Notes: </strong>
+                  {selectedApplication.applicantNotes}
+                </p>
+                <p>
+                  <strong>Application Status: </strong>
+                  {selectedApplication.applicationStatus}
                 </p>
               </>
             ) : (
