@@ -13,7 +13,6 @@ import {
   query,
   where,
 } from "../firebase.js";
-//import js code
 import { useNavigate } from "react-router-dom";
 
 function JobsApplied() {
@@ -187,6 +186,11 @@ function JobsApplied() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
       >
+         <p style={{ fontSize: "20px" }}>
+          <strong>
+            Hello, Here Is The Job Applications You Have Made.
+          </strong>
+        </p>
         {/* Search and Filter Controls */}
         <Row className="mb-4">
           <Col md={6}>
@@ -254,7 +258,7 @@ function JobsApplied() {
               ))
             : !loading && (
                 <Col>
-                  <p>No info found.</p>
+                  <p>No Applications Have Been Made</p>
                 </Col>
               )}
         </Row>
@@ -292,6 +296,10 @@ function JobsApplied() {
                 <p>
                   <strong>Applicant Notes: </strong>
                   {selectedApplication.applicantNotes}
+                </p>
+                                <p>
+                  <strong>Applicant Notes: </strong>
+                  {selectedApplication.applicantUid}
                 </p>
                 <p>
                   <strong>Application Status: </strong>

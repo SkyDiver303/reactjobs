@@ -5,12 +5,15 @@ const handleMoreInfo = async (jobId) => {
     const jobDoc = await getDoc(doc(db, "posting", jobId));
     if (jobDoc.exists()) {
       const jobData = jobDoc.data();
-      return jobData.jobTitle; 
+      return {
+        jobTitle: jobData.jobTitle,
+        creatorUid: jobData.createdUserUid
+      };
     }
     return null;
   } catch (err) {
     console.error("Error fetching job details:", err);
-    return null; 
+    return null;
   }
 };
 
@@ -24,8 +27,8 @@ export const createApplications = async (notes, applyUid) => {
       };
     }
 
-    const title = await handleMoreInfo(applyUid); 
-    if (!title) {
+    const jobInfo = await handleMoreInfo(applyUid);
+    if (!jobInfo) {
       return {
         success: false,
         message: "Job not found or invalid job ID",
@@ -34,7 +37,8 @@ export const createApplications = async (notes, applyUid) => {
 
     const applicationCollection = collection(db, "application");
     const applicationData = {
-      appJobTitle: title,
+      appJobTitle: jobInfo.jobTitle,
+      postEmployer: jobInfo.creatorUid, 
       applicantNotes: notes,
       applicationUid: applyUid,
       applicantUid: user.uid,

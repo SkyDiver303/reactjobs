@@ -10,22 +10,26 @@ import {
   getDoc,
   getAuth,
   onAuthStateChanged,
+  query,
+  where,
 } from "../firebase.js";
-//import js code
+import { updateStatus } from "../utils/applicationReview.js";
 import { useNavigate } from "react-router-dom";
 
-function ApplicationReview() {
-     const [posts, setPosts] = useState([]);
-  const [filterCategory, setFilterCategory] = useState("All Categories");
+function JobsApplied() {
+  const [applications, setapplications] = useState([]);
+  const [filterCategory, setFilterCategory] = useState("All Statuses");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedJob, setSelectedJob] = useState(null);
+  const [selectedApplication, setSelectedApplication] = useState(null);
   const [isJobInfoModalOpen, setIsJobInfoModalOpen] = useState(false);
   const [loading, setLoading] = useState(true);
-    const [message, setMessage] = useState("");
-      const [loggedIn, setLoggedIn] = useState("");
-        const navigate = useNavigate();
+  const [message, setMessage] = useState("");
+  const [loggedIn, setLoggedIn] = useState("");
+  const [userUid, setUserUid] = useState(null);
+  const [selectValues, setSelectValues] = useState({});
+  const navigate = useNavigate();
 
-      
   const signInLink = () => {
     navigate("/sign-in");
   };
@@ -42,8 +46,10 @@ function ApplicationReview() {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       if (user) {
         setLoggedIn(false);
+        setUserUid(user.uid);
       } else {
         setLoggedIn(true);
+        setUserUid(null);
       }
     });
 
@@ -52,43 +58,58 @@ function ApplicationReview() {
   }, []);
   // Categories for filtering
   const categories = [
-    "All Categories",
-    "Service",
-    "Tutoring",
-    "Retail",
-    "Tech",
-    "Physical",
-    "Stem",
-    "Other",
+    "All Statuses",
+    "Approve",
+    "Disapprove",
+    "Job Done",
+    "Not Reviewed Yet",
   ];
-  // Fetch job postings
+  // Fetch job applications
   useEffect(() => {
-    const fetchJobs = async () => {
+    const fetchApplication = async () => {
       try {
         setLoading(true);
-        const snapshot = await getDocs(collection(db, "posting"));
-        const postList = snapshot.docs.map((doc) => ({
+        const snapshot = await getDocs(
+          query(
+            collection(db, "application"),
+            where("postEmployer", "==", userUid)
+          )
+        );
+        const applicationList = snapshot.docs.map((doc) => ({
           id: doc.id,
           ...doc.data(),
         }));
-        setPosts(postList);
+
+        setapplications(applicationList);
         setLoading(false);
       } catch (err) {
-        console.error("Error fetching jobs:", err);
-        setMessage("Failed to load job postings. Please try again later.");
+        console.error("Error fetching applications:", err);
+        setMessage("Failed to load job applications. Please try again later.");
         setLoading(false);
       }
     };
 
-    fetchJobs();
-  }, []);
-// Fetch detailed job data for Job Info Modal
-  const handleMoreInfo = async (jobId) => {
+    fetchApplication();
+  }, [userUid]);
+  // Fetch detailed job data for Job Info Modal
+  const handleMoreInfo = async (jobId, applicationId) => {
     try {
       setLoading(true);
       const jobDoc = await getDoc(doc(db, "posting", jobId));
       if (jobDoc.exists()) {
         setSelectedJob({ id: jobDoc.id, ...jobDoc.data() });
+        setIsJobInfoModalOpen(true);
+      } else {
+        setMessage("Job not found.");
+      }
+      const applicationDoc = await getDoc(
+        doc(db, "application", applicationId)
+      );
+      if (applicationDoc.exists()) {
+        setSelectedApplication({
+          id: applicationDoc.id,
+          ...applicationDoc.data(),
+        });
         setIsJobInfoModalOpen(true);
       } else {
         setMessage("Job not found.");
@@ -100,12 +121,12 @@ function ApplicationReview() {
       setLoading(false);
     }
   };
-  // Filter jobs based on category and search query
-  const filteredJobs = posts.filter((post) => {
+  // Filter applications based on statuses
+  const filteredJobs = applications.filter((application) => {
     const matchesCategory =
-      filterCategory === "All Categories" ||
-      post.jobCategory === filterCategory;
-    const matchesSearch = post.jobTitle
+      filterCategory === "All Statuses" ||
+      application.applicationStatus === filterCategory;
+    const matchesSearch = application.applicationStatus
       .toLowerCase()
       .includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
@@ -120,9 +141,23 @@ function ApplicationReview() {
   const handleCloseJobInfoModal = () => {
     setIsJobInfoModalOpen(false);
     setSelectedJob(null);
+    setSelectedApplication(null);
+  };
+  //update job status
+  const handleSubmit = () => {
+    const values = selectValues;
+    updateStatus(values);
+    console.log(values);
   };
 
-  return(<Container className="py-5">
+  const handleSelectChange = (id, event) => {
+    setSelectValues((prev) => ({
+      ...prev,
+      [id]: event.target.value,
+    }));
+  };
+  return (
+    <Container className="py-5">
       <Modal show={loggedIn} centered backdrop="static" keyboard={false}>
         <Modal.Header>
           <Modal.Title id="restricted-access-modal">
@@ -130,28 +165,21 @@ function ApplicationReview() {
           </Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          <p><strong>You must be logged in to sign up for any jobs on this website.</strong></p>
+          <p>
+            <strong>
+              You must be logged in to review through job applications for your
+              job posting.
+            </strong>
+          </p>
           <p>Please log in to continue.</p>
           <p>Thank you</p>
-          <Button
-            variant="primary"
-            className="mt-3"
-            onClick={signInLink}
-          >
+          <Button variant="primary" className="mt-3" onClick={signInLink}>
             Sign In
           </Button>{" "}
-          <Button
-            variant="primary"
-            className="mt-3"
-            onClick={signUpLink}
-          >
+          <Button variant="primary" className="mt-3" onClick={signUpLink}>
             Sign Up
           </Button>{" "}
-          <Button
-            variant="primary"
-            className="mt-3"
-            onClick={homepageLink}
-          >
+          <Button variant="primary" className="mt-3" onClick={homepageLink}>
             Homepage
           </Button>
         </Modal.Body>
@@ -173,6 +201,17 @@ function ApplicationReview() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
       >
+        <div>
+          <p style={{ fontSize: "20px" }}>
+            <strong>
+              Hello, Here Is The Job Applications Made For Your Job Posting
+            </strong>
+          </p>
+          <Button variant="success" onClick={handleSubmit}>
+            Save Changes
+          </Button>
+        </div>
+        <br></br>
         {/* Search and Filter Controls */}
         <Row className="mb-4">
           <Col md={6}>
@@ -205,42 +244,63 @@ function ApplicationReview() {
             </select>
           </Col>
         </Row>
-        {loading && !posts.length && (
-          <div className="text-center">Loading jobs...</div>
+        {loading && !applications.length && (
+          <div className="text-center">Loading...</div>
         )}
 
-        {/* Job Listings */}
+        {/* application Listings */}
         <Row>
           {filteredJobs.length > 0
-            ? filteredJobs.map((job, index) => (
-                <Col md={4} key={job.id} className="mb-4">
+            ? filteredJobs.map((application, index) => (
+                <Col md={4} key={application.id} className="mb-4">
                   <motion.div
                     className="border p-3 rounded"
                     whileHover={{ scale: 1.05 }}
                     transition={{ type: "spring", stiffness: 300 }}
                   >
-                    <h5>Job #{index + 1}</h5>
-                    <h4>{job.jobTitle}</h4>
-                    <p>Category: {job.jobCategory}</p>
-                    <Button
-                      variant="primary"
-                      onClick={() => handleMoreInfo(job.id)}
-                      aria-label={`View more details for ${job.jobTitle}`}
-                      className="me-2"
-                    >
-                      More Info
-                    </Button>
+                    <h5>Application #{index + 1}</h5>
+                    <h4>{application.appJobTitle}</h4>
+                    <p>Status: {application.applicationStatus}</p>
+                    <div className="d-flex align-items-center">
+                      <Button
+                        variant="primary"
+                        onClick={() =>
+                          handleMoreInfo(
+                            application.applicationUid,
+                            application.id
+                          )
+                        }
+                        aria-label={`View more details for ${application.applicationUid}`}
+                        className="me-2"
+                      >
+                        More Info
+                      </Button>
+                      <select
+                        className="form-select"
+                        style={{ width: "150px" }}
+                        id={`select${index}`}
+                        value={application.applicationStatus}
+                        onChange={(e) => handleSelectChange(application.id, e)}
+                      >
+                        <option value="Not Reviewed Yet">
+                          Undecided
+                        </option>
+                        <option value="Approve">Approve</option>
+                        <option value="Disapprove">Disapprove</option>
+                        <option value="Job Done">Job Done</option>
+                      </select>
+                    </div>
                   </motion.div>
                 </Col>
               ))
             : !loading && (
                 <Col>
-                  <p>No jobs found.</p>
+                  <p>No Applications Have Been Made</p>
                 </Col>
               )}
         </Row>
 
-        {/* Job Info Modal */}
+        {/* application Info Modal */}
         <Modal
           show={isJobInfoModalOpen}
           onHide={handleCloseJobInfoModal}
@@ -249,12 +309,12 @@ function ApplicationReview() {
         >
           <Modal.Header closeButton>
             <Modal.Title id="job-details-modal">
-              {selectedJob?.jobTitle || "Job Details"}
+              {selectedApplication?.appJobTitle || "Job Details"}
             </Modal.Title>
           </Modal.Header>
           <Modal.Body>
             {loading ? (
-              <p>Loading job details...</p>
+              <p>Loading...</p>
             ) : selectedJob ? (
               <>
                 <p>
@@ -267,11 +327,16 @@ function ApplicationReview() {
                   <strong>Category:</strong> {selectedJob.jobCategory}
                 </p>
                 <p>
-                  <strong>Job Link:</strong>{" "}
+                  <strong>Job Link: </strong>
                   {selectedJob.jobLink || "No Job Link"}
                 </p>
                 <p>
-                  <strong>Created By:</strong> {selectedJob.createdUserUid}
+                  <strong>Applicant Notes: </strong>
+                  {selectedApplication.applicantNotes}
+                </p>
+                <p>
+                  <strong>Application Status: </strong>
+                  {selectedApplication.applicationStatus}
                 </p>
               </>
             ) : (
@@ -283,4 +348,4 @@ function ApplicationReview() {
     </Container>
   );
 }
-export default ApplicationReview;
+export default JobsApplied;
