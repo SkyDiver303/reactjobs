@@ -10,10 +10,10 @@ function Navbar() {
   const [manager, setManager] = useState("");
   const auth = getAuth();
 
+  //checks whether user is admin
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       if (currentUser) {
-        // User is logged in
         localStorage.setItem("loggedInUserId", currentUser.uid);
         const docRef = doc(db, "users", currentUser.uid);
 

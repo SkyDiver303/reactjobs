@@ -10,6 +10,8 @@ import {
   getDoc,
   getAuth,
   onAuthStateChanged,
+  query,
+  where,
 } from "../firebase.js";
 import { createApplications } from "../utils/applyJobList.js";
 import { useNavigate } from "react-router-dom";
@@ -49,7 +51,6 @@ function ApplyJobList() {
       }
     });
 
-    // Cleanup the listener on component unmount
     return () => unsubscribe();
   }, []);
 
@@ -76,15 +77,21 @@ function ApplyJobList() {
   ];
 
   // Fetch job postings
-  useEffect(() => {
+   useEffect(() => {
     const fetchJobs = async () => {
       try {
         setLoading(true);
-        const snapshot = await getDocs(collection(db, "posting"));
+        const snapshot = await getDocs(
+          query(
+            collection(db, "posting"),
+            where("jobStatus", "==", "approve")
+          )
+        );
         const postList = snapshot.docs.map((doc) => ({
           id: doc.id,
           ...doc.data(),
         }));
+
         setPosts(postList);
         setLoading(false);
       } catch (err) {
@@ -209,7 +216,11 @@ function ApplyJobList() {
       >
         {message}
       </div>
-
+        <p style={{ fontSize: "20px" }}>
+          <strong>
+            Hello, Please Apply For Any Job Postings
+          </strong>
+        </p>
       <motion.div
         initial={{ opacity: 0, y: 50 }}
         animate={{ opacity: 1, y: 0 }}

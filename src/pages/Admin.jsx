@@ -27,30 +27,50 @@ function Admin() {
   const [loggedIn, setLoggedIn] = useState("");
   const [selectValues, setSelectValues] = useState({});
   const navigate = useNavigate();
+  const auth = getAuth();
 
-  const signInLink = () => {
-    navigate("/sign-in");
+  const jobsToApply = () => {
+    navigate("/jobs-to-apply");
   };
-  const signUpLink = () => {
-    navigate("/sign-up");
+  const signIn = () => {
+    navigate("/sign-in");
   };
   const homepageLink = () => {
     navigate("/");
   };
+
+  //checks whether user is admin
   useEffect(() => {
-    const auth = getAuth();
-    // This listener will run once when the component mounts
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      if (user) {
-        setLoggedIn(false);
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      if (currentUser) {
+        localStorage.setItem("loggedInUserId", currentUser.uid);
+        const docRef = doc(db, "users", currentUser.uid);
+
+        getDoc(docRef)
+          .then((docSnap) => {
+            if (docSnap.exists()) {
+              const userData = docSnap.data();
+              if (userData.userLevel === "Admin")
+              setLoggedIn(false);
+              else{
+                setLoggedIn(true);
+              }
+            } else {
+              setLoggedIn(true);
+            }
+          })
+          .catch((error) => {
+            console.error("Error fetching user document:", error);
+          });
       } else {
+        // User is logged out
+        localStorage.removeItem("loggedInUserId");
         setLoggedIn(true);
       }
     });
-
-    // Cleanup the listener on component unmount
     return () => unsubscribe();
-  }, []);
+  });
+
   // Categories for filtering
   const categories = [
     "All Categories",
@@ -133,7 +153,7 @@ function Admin() {
 //update job status
   const handleSubmit = () => {
     const values = selectValues;
-    console.log('All select values:', values);
+    updateStatus(values);
   };
 
   const handleSelectChange = (id, event) => {
@@ -155,16 +175,16 @@ function Admin() {
         <Modal.Body>
           <p>
             <strong>
-              You must be logged in to sign up for any jobs on this website.
+             You must be an ADMIN to be able to access this webpage.
             </strong>
           </p>
-          <p>Please log in to continue.</p>
+          <p>Please continue through the website.</p>
           <p>Thank you</p>
-          <Button variant="primary" className="mt-3" onClick={signInLink}>
-            Sign In
+          <Button variant="primary" className="mt-3" onClick={jobsToApply}>
+            Apply To Job
           </Button>{" "}
-          <Button variant="primary" className="mt-3" onClick={signUpLink}>
-            Sign Up
+          <Button variant="primary" className="mt-3" onClick={signIn}>
+            Sign In
           </Button>{" "}
           <Button variant="primary" className="mt-3" onClick={homepageLink}>
             Homepage
@@ -184,7 +204,7 @@ function Admin() {
       </div>
 
       <div>
-        <p>
+        <p style={{ fontSize: "20px" }}>
           <strong>
             Hello Admin, Please Approve Of The New Job Postings Made.
           </strong>
@@ -263,7 +283,7 @@ function Admin() {
                         id ={ `select${index}`}
                         onChange={(e) => handleSelectChange( job.id, e)}
                       >
-                        <option value="undecided">
+                        <option defaultValue value="Not Reviewed Yet">
                           Undecided
                         </option>
                         <option value="approve">Approve</option>
