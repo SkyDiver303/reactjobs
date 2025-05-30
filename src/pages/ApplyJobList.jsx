@@ -299,9 +299,7 @@ function ApplyJobList() {
         >
           <Modal.Header closeButton>
             <Modal.Title id="job-details-modal">
-              <div className="text-wrap">
-                {selectedJob?.jobTitle}
-              </div>
+              <div className="text-wrap">{selectedJob?.jobTitle}</div>
             </Modal.Title>
           </Modal.Header>
           <Modal.Body>
@@ -370,7 +368,7 @@ function ApplyJobList() {
                 onChange={(e) => setNotes(e.target.value)}
               />
               <br></br>
-              <button>Submit</button>
+              <button className="btn btn-primary">Submit</button>
             </form>
 
             {/* Add your form or additional content here */}

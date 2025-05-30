@@ -37,7 +37,7 @@ function Admin() {
     navigate("/");
   };
 
-  //checks whether user is admin
+  // Check if user is admin
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       if (currentUser) {
@@ -60,7 +60,6 @@ function Admin() {
             console.error("Error fetching user document:", error);
           });
       } else {
-        // User is logged out
         localStorage.removeItem("loggedInUserId");
         setLoggedIn(true);
       }
@@ -75,7 +74,8 @@ function Admin() {
     "Disapprove",
     "Not Reviewed Yet",
   ];
-  // Fetch job postings
+
+  // Fetch job postings and initialize selectValues
   useEffect(() => {
     const fetchJobs = async () => {
       try {
@@ -86,7 +86,14 @@ function Admin() {
           ...doc.data(),
         }));
 
+        // Initialize selectValues with job statuses
+        const initialSelectValues = postList.reduce((acc, job) => {
+          acc[job.id] = job.jobStatus || "Not Reviewed Yet";
+          return acc;
+        }, {});
+
         setPosts(postList);
+        setSelectValues(initialSelectValues);
         setLoading(false);
       } catch (err) {
         console.error("Error fetching jobs:", err);
@@ -97,6 +104,7 @@ function Admin() {
 
     fetchJobs();
   }, []);
+
   // Fetch detailed job data for Job Info Modal
   const handleMoreInfo = async (jobId) => {
     try {
@@ -115,6 +123,7 @@ function Admin() {
       setLoading(false);
     }
   };
+
   // Filter jobs based on category and search query
   const filteredJobs = posts.filter((post) => {
     const matchesCategory =
@@ -136,12 +145,13 @@ function Admin() {
     setSelectedJob(null);
   };
 
-  //update job status
+  // Update job status in database and UI
   const handleSubmit = () => {
     const values = selectValues;
     updateStatus(values);
   };
 
+  // Handle select change for job status
   const handleSelectChange = (id, event) => {
     setSelectValues((prev) => ({
       ...prev,
@@ -204,7 +214,7 @@ function Admin() {
           </Button>
         </div>
 
-        <br></br>
+        <br />
 
         {/* Search and Filter Controls */}
         <Row className="mb-4">
@@ -270,7 +280,7 @@ function Admin() {
                         className="form-select"
                         style={{ width: "150px" }}
                         id={`select${index}`}
-                        //value={job.jobStatus}
+                        value={selectValues[job.id] || "Not Reviewed Yet"}
                         onChange={(e) => handleSelectChange(job.id, e)}
                       >
                         <option value="Not Reviewed Yet">
@@ -344,4 +354,5 @@ function Admin() {
     </Container>
   );
 }
+
 export default Admin;

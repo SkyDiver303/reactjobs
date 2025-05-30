@@ -79,8 +79,12 @@ function JobsApplied() {
           id: doc.id,
           ...doc.data(),
         }));
-
+        const initialSelectValues = applicationList.reduce((acc, application) => {
+          acc[application.id] = application.applicationStatus || "Not Reviewed Yet";
+          return acc;
+        }, {});
         setapplications(applicationList);
+        setSelectValues(initialSelectValues);
         setLoading(false);
       } catch (err) {
         console.error("Error fetching applications:", err);
@@ -282,7 +286,9 @@ function JobsApplied() {
                         className="form-select"
                         style={{ width: "150px" }}
                         id={`select${index}`}
-                        //value={application.applicationStatus}
+                        value={
+                          selectValues[application.id] || "Not Reviwed Yet"
+                        }
                         onChange={(e) => handleSelectChange(application.id, e)}
                       >
                         <option value="Not Reviewed Yet">Undecided</option>
