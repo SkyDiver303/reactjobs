@@ -2,13 +2,14 @@ import { motion } from "framer-motion";
 import "bootstrap/dist/css/bootstrap.min.css";
 import React, { useState, useEffect } from "react";
 import { getAuth, onAuthStateChanged, getDoc, db, doc } from "../firebase.js";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [user, setUser] = useState(null);
   const [manager, setManager] = useState("");
   const auth = getAuth();
+  const navigate = useNavigate();
 
   //checks whether user is admin
   useEffect(() => {
@@ -47,7 +48,7 @@ function Navbar() {
     try {
       await auth.signOut();
       setIsOpen(false);
-      <Link to="/sign-up"></Link>;
+      navigate("/sign-in");
     } catch (error) {
       console.error("Error signing out:", error);
     }
@@ -137,7 +138,7 @@ function Navbar() {
                   </Link>
                 </li>
                 <li className="nav-item">
-                  <Link to="/Judge" style={{ textDecoration: "none" }}>
+                  <Link to="/judge" style={{ textDecoration: "none" }}>
                     <motion.div
                       className="nav-link"
                       role="button"
@@ -208,7 +209,7 @@ function Navbar() {
                         <div className="dropdown-divider"></div>
                         <button
                           className="dropdown-item"
-                          onClick={handleLogout}
+                          onClick={(handleLogout)}
                         >
                           Logout
                         </button>

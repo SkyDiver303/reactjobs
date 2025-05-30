@@ -10,15 +10,13 @@ import {
   getDoc,
   getAuth,
   onAuthStateChanged,
-  query,
-  where,
 } from "../firebase.js";
 import { updateStatus } from "../utils/adminJobs.js";
 import { useNavigate } from "react-router-dom";
 
 function Admin() {
   const [posts, setPosts] = useState([]);
-  const [filterCategory, setFilterCategory] = useState("All Categories");
+  const [filterCategory, setFilterCategory] = useState("All Statuses");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedJob, setSelectedJob] = useState(null);
   const [isJobInfoModalOpen, setIsJobInfoModalOpen] = useState(false);
@@ -50,9 +48,8 @@ function Admin() {
           .then((docSnap) => {
             if (docSnap.exists()) {
               const userData = docSnap.data();
-              if (userData.userLevel === "Admin")
-              setLoggedIn(false);
-              else{
+              if (userData.userLevel === "Admin") setLoggedIn(false);
+              else {
                 setLoggedIn(true);
               }
             } else {
@@ -73,26 +70,17 @@ function Admin() {
 
   // Categories for filtering
   const categories = [
-    "All Categories",
-    "Service",
-    "Tutoring",
-    "Retail",
-    "Tech",
-    "Physical",
-    "Stem",
-    "Other",
+    "All Statuses",
+    "Approve",
+    "Disapprove",
+    "Not Reviewed Yet",
   ];
   // Fetch job postings
   useEffect(() => {
     const fetchJobs = async () => {
       try {
         setLoading(true);
-        const snapshot = await getDocs(
-          query(
-            collection(db, "posting"),
-            where("jobStatus", "==", "Not Reviewed Yet")
-          )
-        );
+        const snapshot = await getDocs(collection(db, "posting"));
         const postList = snapshot.docs.map((doc) => ({
           id: doc.id,
           ...doc.data(),
@@ -130,8 +118,8 @@ function Admin() {
   // Filter jobs based on category and search query
   const filteredJobs = posts.filter((post) => {
     const matchesCategory =
-      filterCategory === "All Categories" ||
-      post.jobCategory === filterCategory;
+      filterCategory === "All Statuses" ||
+      post.jobStatus === filterCategory;
     const matchesSearch = post.jobTitle
       .toLowerCase()
       .includes(searchQuery.toLowerCase());
@@ -149,8 +137,7 @@ function Admin() {
     setSelectedJob(null);
   };
 
-
-//update job status
+  //update job status
   const handleSubmit = () => {
     const values = selectValues;
     updateStatus(values);
@@ -160,7 +147,6 @@ function Admin() {
     setSelectValues((prev) => ({
       ...prev,
       [id]: event.target.value,
-     
     }));
   };
 
@@ -175,17 +161,17 @@ function Admin() {
         <Modal.Body>
           <p>
             <strong>
-             You must be an ADMIN to be able to access this webpage.
+              You must be an ADMIN to be able to access this webpage.
             </strong>
           </p>
           <p>Please continue through the website.</p>
           <p>Thank you</p>
           <Button variant="primary" className="mt-3" onClick={jobsToApply}>
             Apply To Job
-          </Button>{" "}
+          </Button>
           <Button variant="primary" className="mt-3" onClick={signIn}>
             Sign In
-          </Button>{" "}
+          </Button>
           <Button variant="primary" className="mt-3" onClick={homepageLink}>
             Homepage
           </Button>
@@ -209,15 +195,17 @@ function Admin() {
         transition={{ duration: 0.5 }}
       >
         <div>
-        <p style={{ fontSize: "20px" }}>
-          <strong>
-            Hello Admin, Please Approve Of The New Job Postings Made.
-          </strong>
-        </p>
-        <Button variant="success" onClick={handleSubmit}>Save Changes</Button>
-      </div>
+          <p style={{ fontSize: "20px" }}>
+            <strong>
+              Hello Admin, Please Approve Of The New Job Postings Made.
+            </strong>
+          </p>
+          <Button variant="success" onClick={handleSubmit}>
+            Save Changes
+          </Button>
+        </div>
 
-      <br></br>
+        <br></br>
 
         {/* Search and Filter Controls */}
         <Row className="mb-4">
@@ -280,11 +268,12 @@ function Admin() {
                       <select
                         className="form-select"
                         style={{ width: "150px" }}
-                        id ={ `select${index}`}
-                        onChange={(e) => handleSelectChange( job.id, e)}
+                        id={`select${index}`}
+                        value={job.jobStatus}
+                        onChange={(e) => handleSelectChange(job.id, e)}
                       >
-                        <option defaultValue value="Not Reviewed Yet">
-                          Undecided
+                        <option value="Not Reviewed Yet">
+                          Not Reviewed Yet
                         </option>
                         <option value="Approve">Approve</option>
                         <option value="Disapprove">Disapprove</option>

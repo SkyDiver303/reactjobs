@@ -75,7 +75,7 @@ function CreateJobs() {
           </Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          <p><strong>You must be logged in to sign up for any jobs on this website.</strong></p>
+          <p><strong>You must be logged in to make any job postings on this website.</strong></p>
           <p>Please log in to continue.</p>
           <p>Thank you</p>
           <Button
@@ -183,7 +183,6 @@ function CreateJobs() {
               />
             </div>
             <>
-              <br />
               <div className="form-group">
                 <h5>
                   <label

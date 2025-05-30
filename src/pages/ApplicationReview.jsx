@@ -175,10 +175,10 @@ function JobsApplied() {
           <p>Thank you</p>
           <Button variant="primary" className="mt-3" onClick={signInLink}>
             Sign In
-          </Button>{" "}
+          </Button>
           <Button variant="primary" className="mt-3" onClick={signUpLink}>
             Sign Up
-          </Button>{" "}
+          </Button>
           <Button variant="primary" className="mt-3" onClick={homepageLink}>
             Homepage
           </Button>
@@ -204,7 +204,8 @@ function JobsApplied() {
         <div>
           <p style={{ fontSize: "20px" }}>
             <strong>
-              Hello, Here Is The Job Applications Made For Your Job Posting
+              Hello, Here Are Applications That Applied For Your Job Posting,
+              Approve Each Of the New Applications
             </strong>
           </p>
           <Button variant="success" onClick={handleSubmit}>
@@ -282,9 +283,7 @@ function JobsApplied() {
                         value={application.applicationStatus}
                         onChange={(e) => handleSelectChange(application.id, e)}
                       >
-                        <option value="Not Reviewed Yet">
-                          Undecided
-                        </option>
+                        <option value="Not Reviewed Yet">Undecided</option>
                         <option value="Approve">Approve</option>
                         <option value="Disapprove">Disapprove</option>
                         <option value="Job Done">Job Done</option>

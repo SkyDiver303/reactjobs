@@ -123,8 +123,25 @@
     cursor: pointer;
     transition: 0.9s;
 }
+
 #submitSignIn:hover,
-#submitSignUp:hover
- {
+#submitSignUp:hover {
     background: #554c4c;
+}
+
+.profile-card {
+    padding: 20px;
+}
+
+.profile-body {
+    padding: 30px;
+        border-radius: 10px;
+    border-style: solid;
+    border-color:#D3D3D3
+}
+
+.info-item {
+    margin-bottom: 15px;
+    margin:15px;
+    font-size: 1.1rem;
 }

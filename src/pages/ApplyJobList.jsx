@@ -185,10 +185,10 @@ function ApplyJobList() {
           <p>Thank you</p>
           <Button variant="primary" className="mt-3" onClick={signInLink}>
             Sign In
-          </Button>{" "}
+          </Button>
           <Button variant="primary" className="mt-3" onClick={signUpLink}>
             Sign Up
-          </Button>{" "}
+          </Button>
           <Button variant="primary" className="mt-3" onClick={homepageLink}>
             Homepage
           </Button>
