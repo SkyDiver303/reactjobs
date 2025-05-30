@@ -168,10 +168,10 @@ function Admin() {
           <p>Thank you</p>
           <Button variant="primary" className="mt-3" onClick={jobsToApply}>
             Apply To Job
-          </Button>
+          </Button>{" "}
           <Button variant="primary" className="mt-3" onClick={signIn}>
             Sign In
-          </Button>
+          </Button>{" "}
           <Button variant="primary" className="mt-3" onClick={homepageLink}>
             Homepage
           </Button>

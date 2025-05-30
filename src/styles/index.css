@@ -10,4 +10,8 @@
     animation: fadeOut 7s forwards;
 }
 
+.dropdown-menu {
+    right: 0;
+    left: auto;
 
+}

@@ -185,10 +185,10 @@ function ApplyJobList() {
           <p>Thank you</p>
           <Button variant="primary" className="mt-3" onClick={signInLink}>
             Sign In
-          </Button>
+          </Button>{" "}
           <Button variant="primary" className="mt-3" onClick={signUpLink}>
             Sign Up
-          </Button>
+          </Button>{" "}
           <Button variant="primary" className="mt-3" onClick={homepageLink}>
             Homepage
           </Button>
@@ -289,6 +289,7 @@ function ApplyJobList() {
 
         {/* Job Info Modal */}
         <Modal
+          size="lg"
           show={isJobInfoModalOpen}
           onHide={handleCloseJobInfoModal}
           centered
@@ -304,22 +305,22 @@ function ApplyJobList() {
               <p>Loading job details...</p>
             ) : selectedJob ? (
               <>
-                <p>
-                  <strong>Description:</strong> {selectedJob.jobDescription}
-                </p>
-                <p>
+                <div>
+                  <p><strong>Description:</strong> {selectedJob.jobDescription}</p>
+                </div>
+                <div>
                   <strong>Requirements:</strong> {selectedJob.jobRequirements}
-                </p>
-                <p>
+                </div>
+                <div>
                   <strong>Category:</strong> {selectedJob.jobCategory}
-                </p>
-                <p>
+                </div>
+                <div>
                   <strong>Job Link:</strong>{" "}
                   {selectedJob.jobLink || "No Job Link"}
-                </p>
-                <p>
+                </div>
+                <div>
                   <strong>Created By:</strong> {selectedJob.createdUserUid}
-                </p>
+                </div>
               </>
             ) : (
               <p>No details available.</p>
