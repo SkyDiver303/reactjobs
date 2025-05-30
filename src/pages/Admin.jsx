@@ -118,8 +118,7 @@ function Admin() {
   // Filter jobs based on category and search query
   const filteredJobs = posts.filter((post) => {
     const matchesCategory =
-      filterCategory === "All Statuses" ||
-      post.jobStatus === filterCategory;
+      filterCategory === "All Statuses" || post.jobStatus === filterCategory;
     const matchesSearch = post.jobTitle
       .toLowerCase()
       .includes(searchQuery.toLowerCase());
@@ -254,7 +253,9 @@ function Admin() {
                     transition={{ type: "spring", stiffness: 300 }}
                   >
                     <h5>Job #{index + 1}</h5>
-                    <h4>{job.jobTitle}</h4>
+                    <div className="text-wrap">
+                      <h4>{job.jobTitle}</h4>
+                    </div>
                     <p>Category: {job.jobCategory}</p>
                     <div className="d-flex align-items-center">
                       <Button
@@ -269,7 +270,7 @@ function Admin() {
                         className="form-select"
                         style={{ width: "150px" }}
                         id={`select${index}`}
-                        value={job.jobStatus}
+                        //value={job.jobStatus}
                         onChange={(e) => handleSelectChange(job.id, e)}
                       >
                         <option value="Not Reviewed Yet">
@@ -291,6 +292,7 @@ function Admin() {
 
         {/* Job Info Modal */}
         <Modal
+          size="lg"
           show={isJobInfoModalOpen}
           onHide={handleCloseJobInfoModal}
           centered
@@ -298,7 +300,7 @@ function Admin() {
         >
           <Modal.Header closeButton>
             <Modal.Title id="job-details-modal">
-              {selectedJob?.jobTitle || "Job Details"}
+              <div className="text-wrap">{selectedJob?.jobTitle}</div>
             </Modal.Title>
           </Modal.Header>
           <Modal.Body>
@@ -306,22 +308,32 @@ function Admin() {
               <p>Loading job details...</p>
             ) : selectedJob ? (
               <>
-                <p>
-                  <strong>Description:</strong> {selectedJob.jobDescription}
-                </p>
-                <p>
-                  <strong>Requirements:</strong> {selectedJob.jobRequirements}
-                </p>
-                <p>
-                  <strong>Category:</strong> {selectedJob.jobCategory}
-                </p>
-                <p>
-                  <strong>Job Link:</strong>{" "}
-                  {selectedJob.jobLink || "No Job Link"}
-                </p>
-                <p>
-                  <strong>Created By:</strong> {selectedJob.createdUserUid}
-                </p>
+                <div className="text-wrap">
+                  <p>
+                    <strong>Description:</strong> {selectedJob.jobDescription}
+                  </p>
+                </div>
+                <div className="text-wrap">
+                  <p>
+                    <strong>Requirements:</strong> {selectedJob.jobRequirements}
+                  </p>
+                </div>
+                <div className="text-wrap">
+                  <p>
+                    <strong>Category:</strong> {selectedJob.jobCategory}
+                  </p>
+                </div>
+                <div className="text-wrap">
+                  <p>
+                    <strong>Job Link:</strong>{" "}
+                    {selectedJob.jobLink || "No Job Link"}
+                  </p>
+                </div>
+                <div className="text-wrap">
+                  <p>
+                    <strong>Created By:</strong> {selectedJob.createdUserUid}
+                  </p>
+                </div>
               </>
             ) : (
               <p>No details available.</p>

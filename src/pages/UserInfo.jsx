@@ -49,7 +49,7 @@ function UserInfo() {
     });
     return () => unsubscribe();
   }, []);
- 
+
   useEffect(() => {
     const auth = getAuth();
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
@@ -70,7 +70,7 @@ function UserInfo() {
       } else {
         // User is logged out
         localStorage.removeItem("loggedInUserId");
-        setUser(null); 
+        setUser(null);
       }
     });
     return () => unsubscribe();
@@ -94,7 +94,7 @@ function UserInfo() {
     "Job Done",
     "Not Reviewed Yet",
   ];
-  
+
   // Fetch job postings
   useEffect(() => {
     const fetchJobs = async () => {
@@ -283,7 +283,9 @@ function UserInfo() {
                       transition={{ type: "spring", stiffness: 300 }}
                     >
                       <h5>Job #{index + 1}</h5>
-                      <h4>{job.jobTitle}</h4>
+                      <div className="text-wrap">
+                        <h4>{job.jobTitle}</h4>
+                      </div>
                       <p>Status: {job.jobStatus}</p>
                       <Button
                         variant="primary"
@@ -308,10 +310,11 @@ function UserInfo() {
             onHide={handleCloseJobInfoModal}
             centered
             aria-labelledby="job-details-modal"
+            size="lg"
           >
             <Modal.Header closeButton>
               <Modal.Title id="job-details-modal">
-                {selectedJob?.jobTitle || "Job Details"}
+                <div className="text-wrap">{selectedJob?.jobTitle}</div>
               </Modal.Title>
             </Modal.Header>
             <Modal.Body>
@@ -319,22 +322,33 @@ function UserInfo() {
                 <p>Loading job details...</p>
               ) : selectedJob ? (
                 <>
-                  <p>
-                    <strong>Description:</strong> {selectedJob.jobDescription}
-                  </p>
-                  <p>
-                    <strong>Requirements:</strong> {selectedJob.jobRequirements}
-                  </p>
-                  <p>
-                    <strong>Category:</strong> {selectedJob.jobCategory}
-                  </p>
-                  <p>
-                    <strong>Job Link:</strong>{" "}
-                    {selectedJob.jobLink || "No Job Link"}
-                  </p>
-                  <p>
-                    <strong>Created By:</strong> {selectedJob.createdUserUid}
-                  </p>
+                  <div className="text-wrap">
+                    <p>
+                      <strong>Description:</strong> {selectedJob.jobDescription}
+                    </p>
+                  </div>
+                  <div className="text-wrap">
+                    <p>
+                      <strong>Requirements:</strong>{" "}
+                      {selectedJob.jobRequirements}
+                    </p>
+                  </div>
+                  <div className="text-wrap">
+                    <p>
+                      <strong>Category:</strong> {selectedJob.jobCategory}
+                    </p>
+                  </div>
+                  <div className="text-wrap">
+                    <p>
+                      <strong>Job Link:</strong>{" "}
+                      {selectedJob.jobLink || "No Job Link"}
+                    </p>
+                  </div>
+                  <div className="text-wrap">
+                    <p>
+                      <strong>Created By:</strong> {selectedJob.createdUserUid}
+                    </p>
+                  </div>
                 </>
               ) : (
                 <p>No details available.</p>

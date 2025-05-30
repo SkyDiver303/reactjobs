@@ -260,7 +260,9 @@ function ApplyJobList() {
                     transition={{ type: "spring", stiffness: 300 }}
                   >
                     <h5>Job #{index + 1}</h5>
-                    <h4>{job.jobTitle}</h4>
+                    <div className="text-wrap">
+                      <h4>{job.jobTitle}</h4>
+                    </div>
                     <p>Category: {job.jobCategory}</p>
                     <Button
                       variant="primary"
@@ -297,7 +299,9 @@ function ApplyJobList() {
         >
           <Modal.Header closeButton>
             <Modal.Title id="job-details-modal">
-              {selectedJob?.jobTitle || "Job Details"}
+              <div className="text-wrap">
+                {selectedJob?.jobTitle}
+              </div>
             </Modal.Title>
           </Modal.Header>
           <Modal.Body>
@@ -305,21 +309,31 @@ function ApplyJobList() {
               <p>Loading job details...</p>
             ) : selectedJob ? (
               <>
-                <div>
-                  <p><strong>Description:</strong> {selectedJob.jobDescription}</p>
+                <div className="text-wrap">
+                  <p>
+                    <strong>Description:</strong> {selectedJob.jobDescription}
+                  </p>
                 </div>
-                <div>
-                  <strong>Requirements:</strong> {selectedJob.jobRequirements}
+                <div className="text-wrap">
+                  <p>
+                    <strong>Requirements:</strong> {selectedJob.jobRequirements}
+                  </p>
                 </div>
-                <div>
-                  <strong>Category:</strong> {selectedJob.jobCategory}
+                <div className="text-wrap">
+                  <p>
+                    <strong>Category:</strong> {selectedJob.jobCategory}
+                  </p>
                 </div>
-                <div>
-                  <strong>Job Link:</strong>{" "}
-                  {selectedJob.jobLink || "No Job Link"}
+                <div className="text-wrap">
+                  <p>
+                    <strong>Job Link:</strong>{" "}
+                    {selectedJob.jobLink || "No Job Link"}
+                  </p>
                 </div>
-                <div>
-                  <strong>Created By:</strong> {selectedJob.createdUserUid}
+                <div className="text-wrap">
+                  <p>
+                    <strong>Created By:</strong> {selectedJob.createdUserUid}
+                  </p>
                 </div>
               </>
             ) : (
@@ -330,6 +344,7 @@ function ApplyJobList() {
 
         {/* Apply Modal */}
         <Modal
+          size="lg"
           show={isApplyModalOpen}
           onHide={handleCloseApplyModal}
           centered
@@ -343,7 +358,7 @@ function ApplyJobList() {
           <Modal.Body>
             <form onSubmit={handelApplications}>
               <p>
-                <strong>Any Additional Information Before Applying?</strong>
+                <strong>Any Additional Information Before Applying?</strong>{" "}
                 (Optional)
               </p>
               <textarea
@@ -354,6 +369,7 @@ function ApplyJobList() {
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
               />
+              <br></br>
               <button>Submit</button>
             </form>
 

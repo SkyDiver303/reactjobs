@@ -153,7 +153,8 @@ function JobsApplied() {
         <Modal.Body>
           <p>
             <strong>
-              You must be logged in to view the jobs that you have applied for on this website.
+              You must be logged in to view the jobs that you have applied for
+              on this website.
             </strong>
           </p>
           <p>Please log in to continue.</p>
@@ -186,10 +187,8 @@ function JobsApplied() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
       >
-         <p style={{ fontSize: "20px" }}>
-          <strong>
-            Hello, Here Is The Job Applications You Have Made.
-          </strong>
+        <p style={{ fontSize: "20px" }}>
+          <strong>Hello, Here Is The Job Applications You Have Made.</strong>
         </p>
         {/* Search and Filter Controls */}
         <Row className="mb-4">
@@ -238,7 +237,9 @@ function JobsApplied() {
                     transition={{ type: "spring", stiffness: 300 }}
                   >
                     <h5>Application #{index + 1}</h5>
-                    <h4>{application.appJobTitle}</h4>
+                    <div className="text-wrap">
+                      <h4>{application.appJobTitle}</h4>
+                    </div>
                     <p>Status: {application.applicationStatus}</p>
                     <Button
                       variant="primary"
@@ -269,10 +270,13 @@ function JobsApplied() {
           onHide={handleCloseJobInfoModal}
           centered
           aria-labelledby="job-details-modal"
+          size="lg"
         >
           <Modal.Header closeButton>
             <Modal.Title id="job-details-modal">
-              {selectedApplication?.appJobTitle || "Job Details"}
+              <div className="text-wrap">
+                {selectedApplication?.appJobTitle || "Job Details"}
+              </div>
             </Modal.Title>
           </Modal.Header>
           <Modal.Body>
@@ -280,31 +284,45 @@ function JobsApplied() {
               <p>Loading...</p>
             ) : selectedJob ? (
               <>
-                <p>
-                  <strong>Description:</strong> {selectedJob.jobDescription}
-                </p>
-                <p>
-                  <strong>Requirements:</strong> {selectedJob.jobRequirements}
-                </p>
-                <p>
-                  <strong>Category:</strong> {selectedJob.jobCategory}
-                </p>
-                <p>
-                  <strong>Job Link: </strong>
-                  {selectedJob.jobLink || "No Job Link"}
-                </p>
-                <p>
-                  <strong>Applicant Notes: </strong>
-                  {selectedApplication.applicantNotes}
-                </p>
-                                <p>
-                  <strong>Applicant Notes: </strong>
-                  {selectedApplication.applicantUid}
-                </p>
-                <p>
-                  <strong>Application Status: </strong>
-                  {selectedApplication.applicationStatus}
-                </p>
+                <div className="text-wrap">
+                  <p>
+                    <strong>Description:</strong> {selectedJob.jobDescription}
+                  </p>
+                </div>
+                <div className="text-wrap">
+                  <p>
+                    <strong>Requirements:</strong> {selectedJob.jobRequirements}
+                  </p>
+                </div>
+                <div className="text-wrap">
+                  <p>
+                    <strong>Category:</strong> {selectedJob.jobCategory}
+                  </p>
+                </div>
+                <div className="text-wrap">
+                  <p>
+                    <strong>Job Link:</strong>{" "}
+                    {selectedJob.jobLink || "No Job Link"}
+                  </p>
+                </div>
+                <div className="text-wrap">
+                  <p>
+                    <strong>Applicant Notes: </strong>
+                    {selectedApplication.applicantNotes}
+                  </p>
+                </div>
+                <div className="text-wrap">
+                  <p>
+                    <strong>Applicant Uid: </strong>
+                    {selectedApplication.applicantUid}
+                  </p>
+                </div>
+                <div className="text-wrap">
+                  <p>
+                    <strong>Application Status: </strong>
+                    {selectedApplication.applicationStatus}
+                  </p>
+                </div>
               </>
             ) : (
               <p>No details available.</p>
