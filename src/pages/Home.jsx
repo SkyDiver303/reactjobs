@@ -1,13 +1,27 @@
 import { motion } from "framer-motion";
 import "bootstrap/dist/css/bootstrap.min.css";
-import { Container, Row, Col, Button} from "react-bootstrap";
+import { Container, Row, Col, Button } from "react-bootstrap";
+import { useNavigate } from "react-router-dom";
 
 const Home = () => {
   const fadeIn = {
     hidden: { opacity: 0, y: 50 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.8 } },
   };
-
+  const navigate = useNavigate();
+  const info = () => {
+    navigate("/info");
+  };
+  const jobsToApply = () => {
+    navigate("/jobs-to-apply");
+  };
+  const createJobs = () => {
+    navigate("/create-jobs");
+  };
+  const buttonActions = {
+    jobsToApply: jobsToApply,
+    createJobs: createJobs,
+  };
   return (
     <div className="main-content">
       {/* Hero Section */}
@@ -19,9 +33,9 @@ const Home = () => {
       >
         <Container>
           <h1 className="display-4 mb-4">CREEKSIDE JOBS</h1>
-          <p className="lead mb-4">TEMP</p>
-          <Button variant="light" size="lg" href="">
-            TEMP
+          <p className="lead mb-4">The Next Step For Your Future</p>
+          <Button variant="light" size="lg" onClick={info}>
+            Learn More➔
           </Button>
         </Container>
       </motion.section>
@@ -33,13 +47,15 @@ const Home = () => {
             {[
               {
                 title: "APPLY TO JOBS",
-                desc: "TEMP.",
+                desc: "Apply For Your Next Job",
                 img: "../images/apply.png",
+                button: "jobsToApply",
               },
               {
                 title: "CREATE JOBS",
-                desc: "TEMP",
+                desc: "Create Your Next Idea",
                 img: "../images/create.png",
+                button: "createJobs",
               },
             ].map((box, index) => (
               <Col md={5} key={index} className="mb-4">
@@ -63,9 +79,12 @@ const Home = () => {
                   <div className="box-overlay">
                     <h4 className="text-white">{box.title}</h4>
                     <p className="text-white mb-3">{box.desc}</p>
-                    <a href={box.link} className="learn-more-link">
+                    <button
+                      className="btn btn-outline-light"
+                      onClick={() => buttonActions[box.button]()}
+                    >
                       Learn More
-                    </a>
+                    </button>
                   </div>
                 </motion.div>
               </Col>
@@ -83,26 +102,27 @@ const Home = () => {
             whileInView="visible"
             viewport={{ once: true }}
             variants={fadeIn}
+            style={{ fontWeight: "bold" }}
           >
             WHY CHOOSE CREEKSIDE JOBS?
           </motion.h2>
           <Row>
             {[
               {
-                title: "temp",
-                desc: "temp",
+                title: "EASY",
+                desc: "Just make an account, find a job postings and click apply. It's that simple. ",
               },
               {
-                title: "temp",
-                desc: "temp",
+                title: "DIRECT",
+                desc: "Directly sends your application straight to the employers with no buffer.",
               },
               {
-                title: "temp",
-                desc: "temp",
+                title: "GROWTH",
+                desc: "Allows students to easily find a job and grow in there career and endeavours.",
               },
               {
-                title: "temp",
-                desc: "temp",
+                title: "COMMUNITY",
+                desc: "Allows students to find jobs in the community to make the community better.",
               },
             ].map((feature, index) => (
               <Col md={3} key={index} className="mb-4">
@@ -114,7 +134,7 @@ const Home = () => {
                   variants={fadeIn}
                   transition={{ delay: index * 0.2 }}
                 >
-                  <h5>{feature.title}</h5>
+                  <h5 style={{ color: "#D40000" }}>{feature.title}</h5>
                   <p>{feature.desc}</p>
                 </motion.div>
               </Col>
@@ -132,26 +152,27 @@ const Home = () => {
             whileInView="visible"
             viewport={{ once: true }}
             variants={fadeIn}
+            style={{ fontWeight: "bold" }}
           >
             HOW IT WORKS
           </motion.h2>
           <Row>
             {[
               {
-                step: "1. TEMP",
-                desc: "TEMP",
+                step: "1. Make An Account",
+                desc: "Sign up and login to Creekside Jobs.",
               },
               {
-                step: "2. TEMP",
-                desc: "TEMP",
+                step: "2. Browse Jobs",
+                desc: "Go to apply for jobs and browse through our many options.",
               },
               {
-                step: "3. TEMP",
-                desc: "TEMP",
+                step: "3. Apply",
+                desc: "Click on apply and click submit. Your application has sent.",
               },
               {
-                step: "4. TEMP",
-                desc: "TEMP",
+                step: "4. See Results",
+                desc: "Got to jobs applied and see your application results. ",
               },
             ].map((step, index) => (
               <Col md={3} key={index} className="mb-4 text-center">
@@ -163,7 +184,7 @@ const Home = () => {
                   variants={fadeIn}
                   transition={{ delay: index * 0.2 }}
                 >
-                  <h6>{step.step}</h6>
+                  <h5 style={{ color: "#D40000" }}>{step.step}</h5>
                   <p>{step.desc}</p>
                 </motion.div>
               </Col>
@@ -181,6 +202,7 @@ const Home = () => {
             whileInView="visible"
             viewport={{ once: true }}
             variants={fadeIn}
+            style={{ fontWeight: "bold" }}
           >
             Success Stories
           </motion.h2>
@@ -189,21 +211,24 @@ const Home = () => {
               {
                 name: "Kimi Antonelli",
                 role: "High School Student",
-                quote: "TEMP",
-                img: "../images/kimi.png"
+                quote:
+                  "This website gave me my first ever job. Every school in the world should use it for applying to jobs and such",
+                img: "../images/kimi.png",
               },
               {
                 name: "Oscar Piastri",
                 role: "High School Student",
-                quote: "TEMP",
-                img: "../images/oscar.png"
+                quote:
+                  "This website is like peak efficiency mixed with functionality. Thanks to it I could finally find a job that I enjoy very much",
+                img: "../images/oscar.png",
               },
               {
                 name: "Sergio Perez",
-                role: "Employer",
-                quote: "TEMP",
-                img: "../images/sergio.png"
-              }
+                role: "Creekside Employer",
+                quote:
+                  "This website allowed me to get lots of students for my job, it helped them out and the local community too",
+                img: "../images/sergio.png",
+              },
             ].map((story, index) => (
               <Col md={4} key={index} className="mb-4">
                 <motion.div
@@ -214,7 +239,11 @@ const Home = () => {
                   variants={fadeIn}
                   transition={{ delay: index * 0.2 }}
                 >
-                  <img src={story.img} alt={story.name} className="story-img mb-3" />
+                  <img
+                    src={story.img}
+                    alt={story.name}
+                    className="story-img mb-3"
+                  />
                   <h6>{story.name}</h6>
                   <p className="text-muted">{story.role}</p>
                   <p>"{story.quote}"</p>
@@ -224,7 +253,6 @@ const Home = () => {
           </Row>
         </Container>
       </section>
-
 
       {/* Impact Section */}
       <motion.section
@@ -246,16 +274,13 @@ const Home = () => {
               <p>Partner Businesses</p>
             </Col>
             <Col md={4}>
-              <h4>99%</h4>
+              <h4>100%</h4>
               <p>Satisfaction Rate</p>
             </Col>
           </Row>
         </Container>
       </motion.section>
-
     </div>
-
-    
   );
 };
 
