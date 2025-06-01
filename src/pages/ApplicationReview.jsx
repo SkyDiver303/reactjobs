@@ -79,10 +79,14 @@ function JobsApplied() {
           id: doc.id,
           ...doc.data(),
         }));
-        const initialSelectValues = applicationList.reduce((acc, application) => {
-          acc[application.id] = application.applicationStatus || "Not Reviewed Yet";
-          return acc;
-        }, {});
+        const initialSelectValues = applicationList.reduce(
+          (acc, application) => {
+            acc[application.id] =
+              application.applicationStatus || "Not Reviewed Yet";
+            return acc;
+          },
+          {}
+        );
         setapplications(applicationList);
         setSelectValues(initialSelectValues);
         setLoading(false);
@@ -151,7 +155,6 @@ function JobsApplied() {
   const handleSubmit = () => {
     const values = selectValues;
     updateStatus(values);
-    console.log(values);
   };
 
   const handleSelectChange = (id, event) => {
@@ -345,7 +348,8 @@ function JobsApplied() {
                 <div className="text-wrap">
                   <p>
                     <strong>Job Link:</strong>{" "}
-                    {selectedJob.jobLink || "No Job Link"}
+                    {<a href={selectedJob.jobLink}>{selectedJob.jobLink}</a> ||
+                      "No Job Link"}
                   </p>
                 </div>
                 <div className="text-wrap">

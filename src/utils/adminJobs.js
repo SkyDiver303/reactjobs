@@ -1,20 +1,17 @@
-import {
-  db,
-  doc,
-  updateDoc,
-} from "../firebase.js";
+import { db, doc, updateDoc } from "../firebase.js";
 
 export const updateStatus = async (values) => {
-  let i = 0;
-  while ( i <Object.keys(values).length){
-    const newStatus =  Object.values(values);
-    const statusUid =  Object.keys(values);
-    try{
-      updateDoc(doc(db, "posting", statusUid[i]), {jobStatus: newStatus[i]});
-    }catch(error) {
-      console.error(error);
-    }
-    i++;
-  }
+  const statusUids = Object.keys(values);
+  const newStatuses = Object.values(values);
+
+  const updatePromises = statusUids.map((uid, index) =>
+    updateDoc(doc(db, "posting", uid), { jobStatus: newStatuses[index] }).catch(
+      (error) => {
+        console.error(`Error updating document ${uid}:`, error);
+      }
+    )
+  );
+
+  await Promise.all(updatePromises);
   location.reload();
 };

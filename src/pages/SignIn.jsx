@@ -1,7 +1,6 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { signIn } from "../utils/signIn.js";
 import { useNavigate } from "react-router-dom";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { MdEmail } from "react-icons/md";
@@ -106,27 +105,27 @@ function SignIn() {
             <div className="links">
               <small className="text-muted">
                 Don't Have An Account?{" "}
-                <a id="signUpButton">
+                <u id="signUpButton">
                   <Link
                     to="/sign-up"
                     style={{ color: "inherit", textDecoration: "none" }}
                   >
                     Sign Up
                   </Link>
-                </a>
+                </u>
               </small>
             </div>
             <div className="links">
               <small className="text-muted">
                 What Is This Website?{" "}
-                <a id="infoButton">
+                <u id="infoButton">
                   <Link
                     to="/info"
                     style={{ color: "inherit", textDecoration: "none" }}
                   >
                     Info
                   </Link>
-                </a>
+                </u>
               </small>
             </div>
           </div>

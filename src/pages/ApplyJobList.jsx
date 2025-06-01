@@ -325,7 +325,8 @@ function ApplyJobList() {
                 <div className="text-wrap">
                   <p>
                     <strong>Job Link:</strong>{" "}
-                    {selectedJob.jobLink || "No Job Link"}
+                    {<a href={selectedJob.jobLink}>{selectedJob.jobLink}</a> ||
+                      "No Job Link"}
                   </p>
                 </div>
                 <div className="text-wrap">

@@ -59,7 +59,7 @@ function Info() {
           <h2 style={{ textAlign: "center" }}>Common Questions</h2>
           <div className="card mb-4">
             <div className="card-body">
-              <h3>Commonly Asked Questions:</h3>
+              <h3>Frequently Asked Questions:</h3>
 
               <div class="accordion accordion-flush" id="accordionFlushExample">
                 <div class="accordion-item">
@@ -88,8 +88,8 @@ function Info() {
                     </div>
                   </div>
                 </div>
-                <div className="accordion-item">
-                  <h2 className="accordion-header">
+                <div class="accordion-item">
+                  <h2 class="accordion-header">
                     <button
                       className="accordion-button collapsed"
                       type="button"
@@ -104,14 +104,14 @@ function Info() {
                   </h2>
                   <div
                     id="flush-collapseTwo"
-                    classname="accordion-collapse collapse"
+                    className="accordion-collapse collapse"
                     data-bs-parent="#accordionFlushExample"
                   >
-                    <div className="accordion-body">
+                    <div class="accordion-body">
                       In the Navbar, click on "Jobs To Apply" and click on it.
                       Afterwards find a job that fits your interest and click on
                       apply. Then fill in any additional notes and press submit.
-                      Your application hass been sent.
+                      Your application has been sent.
                     </div>
                   </div>
                 </div>

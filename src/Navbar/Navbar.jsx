@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import "bootstrap/dist/css/bootstrap.min.css";
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { getAuth, onAuthStateChanged, getDoc, db, doc } from "../firebase.js";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -209,7 +209,7 @@ function Navbar() {
                         <div className="dropdown-divider"></div>
                         <button
                           className="dropdown-item"
-                          onClick={(handleLogout)}
+                          onClick={handleLogout}
                         >
                           Logout
                         </button>
@@ -238,22 +238,45 @@ function Navbar() {
           <div className="offcanvas-body">
             <ul className="navbar-nav">
               <li className="nav-item">
+                <Link to="/" style={{ textDecoration: "none" }}>
+                  <div
+                    className="nav-link"
+                    role="button"
+                    data-bs-dismiss="offcanvas"
+                  >
+                    HOMEPAGE
+                  </div>
+                </Link>
+              </li>
+              <li className="nav-item">
                 <Link to="/jobs-to-apply" style={{ textDecoration: "none" }}>
-                  <div className="nav-link" role="button">
+                  <div
+                    className="nav-link"
+                    role="button"
+                    data-bs-dismiss="offcanvas"
+                  >
                     JOBS TO APPLY
                   </div>
                 </Link>
               </li>
               <li className="nav-item">
                 <Link to="/jobs-applied" style={{ textDecoration: "none" }}>
-                  <div className="nav-link" role="button">
+                  <div
+                    className="nav-link"
+                    role="button"
+                    data-bs-dismiss="offcanvas"
+                  >
                     JOBS APPLIED
                   </div>
                 </Link>
               </li>
               <li className="nav-item">
                 <Link to="/create-jobs" style={{ textDecoration: "none" }}>
-                  <div className="nav-link" role="button">
+                  <div
+                    className="nav-link"
+                    role="button"
+                    data-bs-dismiss="offcanvas"
+                  >
                     CREATE JOBS
                   </div>
                 </Link>
@@ -263,15 +286,23 @@ function Navbar() {
                   to="/application-review"
                   style={{ textDecoration: "none" }}
                 >
-                  <div className="nav-link" role="button">
+                  <div
+                    className="nav-link"
+                    role="button"
+                    data-bs-dismiss="offcanvas"
+                  >
                     APPLICATION REVIEW
                   </div>
                 </Link>
               </li>
               <li className="nav-item">
-                <Link to="/info" style={{ textDecoration: "none" }}>
-                  <div className="nav-link" role="button">
-                    INFO
+                <Link to="/judge" style={{ textDecoration: "none" }}>
+                  <div
+                    className="nav-link"
+                    role="button"
+                    data-bs-dismiss="offcanvas"
+                  >
+                    JUDGE
                   </div>
                 </Link>
               </li>
@@ -279,7 +310,11 @@ function Navbar() {
                 {manager ? (
                   <>
                     <Link to="/admin" style={{ textDecoration: "none" }}>
-                      <div className="nav-link" role="button">
+                      <div
+                        className="nav-link"
+                        role="button"
+                        data-bs-dismiss="offcanvas"
+                      >
                         ADMIN
                       </div>
                     </Link>
@@ -303,6 +338,7 @@ function Navbar() {
                     <div
                       className="dropdown-menu show"
                       aria-labelledby="accountDropdown"
+                      data-bs-dismiss="offcanvas"
                     >
                       {!user ? (
                         <>

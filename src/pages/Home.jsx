@@ -212,21 +212,21 @@ const Home = () => {
                 name: "Kimi Antonelli",
                 role: "High School Student",
                 quote:
-                  "This website gave me my first ever job. Every school in the world should use it for applying to jobs and such",
+                  "This website gave me my first ever job. Every school in the world should use it for applying to jobs and such.",
                 img: "../images/kimi.png",
               },
               {
                 name: "Oscar Piastri",
                 role: "High School Student",
                 quote:
-                  "This website is like peak efficiency mixed with functionality. Thanks to it I could finally find a job that I enjoy very much",
+                  "This website is like peak efficiency mixed with functionality. Thanks to it I could finally find a job that I enjoy very much.",
                 img: "../images/oscar.png",
               },
               {
                 name: "Sergio Perez",
                 role: "Creekside Employer",
                 quote:
-                  "This website allowed me to get lots of students for my job, it helped them out and the local community too",
+                  "This website allowed me to get lots of students for my job, it helped them out and the local community too.",
                 img: "../images/sergio.png",
               },
             ].map((story, index) => (

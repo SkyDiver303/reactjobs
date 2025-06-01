@@ -163,25 +163,34 @@ function UserInfo() {
   //if there is no user
   if (!user) {
     return (
-      <div>
-        Access Restricted
-        <p>
-          <strong>
-            You must be logged in to sign up for any jobs on this website.
-          </strong>
-        </p>
-        <p>Please log in to continue.</p>
-        <p>Thank you</p>
-        <Button variant="primary" className="mt-3" onClick={signInLink}>
-          Sign In
-        </Button>
-        <Button variant="primary" className="mt-3" onClick={signUpLink}>
-          Sign Up
-        </Button>
-        <Button variant="primary" className="mt-3" onClick={homepageLink}>
-          Homepage
-        </Button>
-      </div>
+      <Container className="py-5">
+      <Modal show = {true} centered backdrop="static" keyboard={false}>
+        <Modal.Header>
+          <Modal.Title id="restricted-access-modal">
+            Access Restricted
+          </Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          <p>
+            <strong>
+              You must be logged in to view your user info.
+            </strong>
+          </p>
+          <p>Please log in to continue.</p>
+          <p>Thank you</p>
+          <Button variant="primary" className="mt-3" onClick={signInLink}>
+            Sign In
+          </Button>{" "}
+          <Button variant="primary" className="mt-3" onClick={signUpLink}>
+            Sign Up
+          </Button>{" "}
+          <Button variant="primary" className="mt-3" onClick={homepageLink}>
+            Homepage
+          </Button>
+        </Modal.Body>
+      </Modal>
+      <div>Please Login To View User Info</div>
+      </Container>
     );
   }
 
@@ -341,7 +350,9 @@ function UserInfo() {
                   <div className="text-wrap">
                     <p>
                       <strong>Job Link:</strong>{" "}
-                      {selectedJob.jobLink || "No Job Link"}
+                      {(
+                        <a href={selectedJob.jobLink}>{selectedJob.jobLink}</a>
+                      ) || "No Job Link"}
                     </p>
                   </div>
                   <div className="text-wrap">

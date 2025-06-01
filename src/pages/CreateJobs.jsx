@@ -1,14 +1,10 @@
 import { motion } from "framer-motion";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { useNavigate } from "react-router-dom";
-import React, { useState, useEffect} from "react";
-import { Button, Modal, } from "react-bootstrap";
-import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Button, Modal } from "react-bootstrap";
 import { createJobs } from "../utils/createJobs.js";
-import {
-  getAuth,
-  onAuthStateChanged,
-} from "../firebase.js";
+import { getAuth, onAuthStateChanged } from "../firebase.js";
 
 function CreateJobs() {
   const [title, setTitle] = useState("");
@@ -21,29 +17,29 @@ function CreateJobs() {
   const navigate = useNavigate();
 
   const signInLink = () => {
-      navigate("/sign-in");
-    };
-    const signUpLink = () => {
-      navigate("/sign-up");
-    };
-    const homepageLink = () => {
-      navigate("/");
-    };
-    useEffect(() => {
-      const auth = getAuth();
-  
-      // This listener will run once when the component mounts
-      const unsubscribe = onAuthStateChanged(auth, (user) => {
-        if (user) {
-          setLoggedIn(false);
-        } else {
-          setLoggedIn(true);
-        }
-      });
-  
-      // Cleanup the listener on component unmount
-      return () => unsubscribe();
-    }, []);
+    navigate("/sign-in");
+  };
+  const signUpLink = () => {
+    navigate("/sign-up");
+  };
+  const homepageLink = () => {
+    navigate("/");
+  };
+  useEffect(() => {
+    const auth = getAuth();
+
+    // This listener will run once when the component mounts
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      if (user) {
+        setLoggedIn(false);
+      } else {
+        setLoggedIn(true);
+      }
+    });
+
+    // Cleanup the listener on component unmount
+    return () => unsubscribe();
+  }, []);
 
   const handelJobPosting = async (e) => {
     e.preventDefault();
@@ -68,35 +64,27 @@ function CreateJobs() {
 
   return (
     <>
-    <Modal show={loggedIn} centered backdrop="static" keyboard={false}>
+      <Modal show={loggedIn} centered backdrop="static" keyboard={false}>
         <Modal.Header>
           <Modal.Title id="restricted-access-modal">
             Access Restricted
           </Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          <p><strong>You must be logged in to make any job postings on this website.</strong></p>
+          <p>
+            <strong>
+              You must be logged in to make any job postings on this website.
+            </strong>
+          </p>
           <p>Please log in to continue.</p>
           <p>Thank you</p>
-          <Button
-            variant="primary"
-            className="mt-3"
-            onClick={signInLink}
-          >
+          <Button variant="primary" className="mt-3" onClick={signInLink}>
             Sign In
           </Button>{" "}
-          <Button
-            variant="primary"
-            className="mt-3"
-            onClick={signUpLink}
-          >
+          <Button variant="primary" className="mt-3" onClick={signUpLink}>
             Sign Up
           </Button>{" "}
-          <Button
-            variant="primary"
-            className="mt-3"
-            onClick={homepageLink}
-          >
+          <Button variant="primary" className="mt-3" onClick={homepageLink}>
             Homepage
           </Button>
         </Modal.Body>
@@ -136,7 +124,6 @@ function CreateJobs() {
                 maxLength={50}
                 placeholder="The job of..."
                 required=""
-                defaultValue={""}
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
               />
@@ -153,9 +140,8 @@ function CreateJobs() {
                 id="jobDescription"
                 rows={3}
                 maxLength={500}
-                placeholder="In this you must..."
+                placeholder="In this job..."
                 required=""
-                defaultValue={""}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
               />
@@ -177,7 +163,6 @@ function CreateJobs() {
                 maxLength={250}
                 placeholder="It is required to..."
                 required=""
-                defaultValue={""}
                 value={requirements}
                 onChange={(e) => setRequirements(e.target.value)}
               />
@@ -227,7 +212,7 @@ function CreateJobs() {
                 className="form-control"
                 id="jobLinks"
                 maxLength={250}
-                placeholder="www.example.com"
+                placeholder="https://fbla-129d7.web.app/"
                 value={link}
                 onChange={(e) => setLink(e.target.value)}
               />
