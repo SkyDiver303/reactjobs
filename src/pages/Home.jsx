@@ -160,11 +160,11 @@ const Home = () => {
             {[
               {
                 step: "1. Make An Account",
-                desc: "Sign up and login to Creekside Jobs.",
+                desc: "Sign up and sign in to Creekside Jobs.",
               },
               {
                 step: "2. Browse Jobs",
-                desc: "Go to apply for jobs and browse through our many options.",
+                desc: "Go to 'Apply For Jobs' and browse through our many options.",
               },
               {
                 step: "3. Apply",
@@ -172,7 +172,7 @@ const Home = () => {
               },
               {
                 step: "4. See Results",
-                desc: "Got to jobs applied and see your application results. ",
+                desc: "Go to 'My Application' and see your application results. ",
               },
             ].map((step, index) => (
               <Col md={3} key={index} className="mb-4 text-center">

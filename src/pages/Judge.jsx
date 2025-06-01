@@ -38,7 +38,7 @@ function Judge() {
                 <p className="text-gray-600 mb-4">
                   Students can easily create an account, browse job listings,
                   and apply with a few clicks. They can also track their
-                  applications via the "Jobs Applied" tab. Employers benefit
+                  applications via the "My Application" tab. Employers benefit
                   from streamlined tools to post jobs and review applications,
                   ensuring a seamless hiring process.
                 </p>

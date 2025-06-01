@@ -188,7 +188,7 @@ function JobsApplied() {
         transition={{ duration: 0.5 }}
       >
         <p style={{ fontSize: "20px" }}>
-          <strong>Hello, Here Is The Job Applications You Have Made.</strong>
+          <strong>Hello, Here Is The Job Applications You Have Sent.</strong>
         </p>
         {/* Search and Filter Controls */}
         <Row className="mb-4">

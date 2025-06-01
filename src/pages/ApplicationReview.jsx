@@ -305,7 +305,7 @@ function JobsApplied() {
               ))
             : !loading && (
                 <Col>
-                  <p>No Applications Have Been Made</p>
+                  <p>No Applications Have Been Sent</p>
                 </Col>
               )}
         </Row>

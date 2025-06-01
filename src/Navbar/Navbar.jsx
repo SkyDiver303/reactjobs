@@ -102,7 +102,7 @@ function Navbar() {
                       whileHover={{ scale: 1.1 }}
                       whileTap={{ scale: 0.9 }}
                     >
-                      JOBS APPLIED
+                      MY APPLICATION
                     </motion.div>
                   </Link>
                 </li>
@@ -266,7 +266,7 @@ function Navbar() {
                     role="button"
                     data-bs-dismiss="offcanvas"
                   >
-                    JOBS APPLIED
+                    MY APPLICATION
                   </div>
                 </Link>
               </li>
@@ -303,6 +303,17 @@ function Navbar() {
                     data-bs-dismiss="offcanvas"
                   >
                     JUDGE
+                  </div>
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link to="/info" style={{ textDecoration: "none" }}>
+                  <div
+                    className="nav-link"
+                    role="button"
+                    data-bs-dismiss="offcanvas"
+                  >
+                    INFO
                   </div>
                 </Link>
               </li>

@@ -34,7 +34,7 @@ function Info() {
                 jobs. Click on Apply, write any additional notes to the employer
                 and press sumbit. This will sumbmit your application for that
                 job. You can see the results of your job application in the
-                "Jobs Applied" section of the website. This will tell you if
+                "My Application" section of the website. This will tell you if
                 your application has gotten approved.
               </p>
               <h3>To Create A Job Posting</h3>
@@ -135,8 +135,7 @@ function Info() {
                     data-bs-parent="#accordionFlushExample"
                   >
                     <div className="accordion-body">
-                      After creating an application, click on "Application
-                      Review" in the navbar. There you will see a list of job
+                      After creating an application, click on "My Application" in the navbar. There you will see a list of job
                       applications that you have sent. You can see all the
                       infomration relating to your job applications like your
                       application status when you click more info.
@@ -194,8 +193,8 @@ function Info() {
                   >
                     <div className="accordion-body">
                       After login in, click on "User" in the navbar and click on
-                      user infomation. There you can see all of the job postings
-                      that you have created and the status of each on.
+                      "User Info". There you can see all of the job postings
+                      that you have created and the status of each one.
                     </div>
                   </div>
                 </div>

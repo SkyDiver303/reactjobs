@@ -19,7 +19,7 @@ function Footnote() {
                 <ul className="list-unstyled">
                   {[
                     { title: "JOBS TO APPLY", link: "/jobs-to-apply" },
-                    { title: "JOBS APPLIED", link: "jobs-applied" },
+                    { title: "MY APPLICATION", link: "jobs-applied" },
                     { title: "CREATE JOBS", link: "create-jobs" },
                     { title: "APPLICATION REVIEW", link: "application-review" },
                     { title: "INFO", link: "/info" },
@@ -50,6 +50,9 @@ function Footnote() {
                 <p className="mt-3">
                   &copy; {new Date().getFullYear()} Creekside Jobs. All rights
                   reserved.
+                </p>
+                <p>
+                  V2.1.2
                 </p>
               </Col>
             </Row>
