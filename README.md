@@ -48,4 +48,4 @@ The source code for Creekside Jobs is available at:
 ## Author
 Written by Zichen Xu from Creekside High School for the "Website Coding & Development" FBLA project.
 
-Version, 2.1.3Version, 2.1.3
+Version, 2.1.3
