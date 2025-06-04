@@ -52,7 +52,7 @@ function Footnote() {
                   reserved.
                 </p>
                 <p>
-                  V2.1.2
+                  V2.1.3
                 </p>
               </Col>
             </Row>

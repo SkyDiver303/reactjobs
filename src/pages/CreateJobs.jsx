@@ -57,7 +57,7 @@ function CreateJobs() {
     );
     setMessage(result.message);
     if (result.success) {
-      navigate("/jobs-to-apply");
+      navigate("/user-info");
     }
     setTimeout(() => setMessage(""), 3000);
   };

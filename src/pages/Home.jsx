@@ -33,7 +33,7 @@ const Home = () => {
       >
         <Container>
           <h1 className="display-4 mb-4">CREEKSIDE JOBS</h1>
-          <p className="lead mb-4">The Next Step For Your Future</p>
+          <p className="lead mb-4">The Next Step To Your Future</p>
           <Button variant="light" size="lg" onClick={info}>
             Learn More➔
           </Button>
@@ -110,7 +110,7 @@ const Home = () => {
             {[
               {
                 title: "EASY",
-                desc: "Just make an account, find a job postings and click apply. It's that simple. ",
+                desc: "Just make an account, find a job posting and click apply. It's that simple. ",
               },
               {
                 title: "DIRECT",
@@ -118,7 +118,7 @@ const Home = () => {
               },
               {
                 title: "GROWTH",
-                desc: "Allows students to easily find a job and grow in there career and endeavours.",
+                desc: "Allows students to easily find a job and grow in their careers and endeavors.",
               },
               {
                 title: "COMMUNITY",
@@ -219,7 +219,7 @@ const Home = () => {
                 name: "Oscar Piastri",
                 role: "High School Student",
                 quote:
-                  "This website is like peak efficiency mixed with functionality. Thanks to it I could finally find a job that I enjoy very much.",
+                  "This website is like peak efficiency mixed with functionality. Thanks to it, I could finally find a job that I enjoy very much.",
                 img: "../images/oscar.png",
               },
               {

@@ -211,8 +211,7 @@ function JobsApplied() {
         <div>
           <p style={{ fontSize: "20px" }}>
             <strong>
-              Hello, Here Are Applications That Applied For Your Job Posting,
-              Approve Each Of the New Applications
+              Hello, Here Are Applications For Your Job Postings, Review Through Each One
             </strong>
           </p>
           <Button variant="success" onClick={handleSubmit}>
