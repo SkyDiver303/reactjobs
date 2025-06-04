@@ -23,7 +23,6 @@ Creekside Jobs is a website that allows students to easily apply for job posting
 4. Once approved by the admin, the job posting will appear in the "Jobs To Apply" section for students.
 5. Review applications for your job in the "Application Review" section and approve or reject them as needed.
 
-<<<<<<< HEAD
 ## Administrator Information
 The Admin portal allows authorized administrators to review and approve all job postings. Admin login details are as follows:
 - **Email**: admin@gmail.com
