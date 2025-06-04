@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Creekside Jobs
 
 ## Project Overview
